@@ -1,0 +1,16 @@
+--- /home/claude/class_extract/class_public-master/include/background.h	2025-11-24 14:18:20.000000000 +0000
++++ /home/claude/class_dg_integrated/include/background.h	2026-04-28 02:33:29.000000000 +0000
+@@ -325,6 +325,13 @@
+   ErrorMsg error_message; /**< zone for writing error messages */
+ 
+   short is_allocated; /**< flag is set to true if allocated */
++
++  /* ============================================================================
++   * DARK GEOMETRY EXTENSION (added by class_dg)
++   * Stored as void* to avoid circular include with dark_geometry.h
++   * ============================================================================ */
++  short use_dg;          /**< flag enabling Dark Geometry framework */
++  void * dg_handle;      /**< pointer to dg_struct (cast in dark_geometry.c) */
+   //@}
+ };
+ 

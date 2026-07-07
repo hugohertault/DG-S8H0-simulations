@@ -1,0 +1,133 @@
+# Cobaya configuration for Dark Geometry MCMC
+#
+# Usage:
+#   cobaya-run dg_combined.yaml
+#
+# This config does a joint fit Planck + BAO + SNe + SH0ES with DG enabled.
+#
+# In DG, sigma_8 and H_0 are predicted from d=3 once Omega_m and theta_s
+# are set. The Coupling Identity Delta_n = 8*alpha^2*(1+beta)*xi means
+# the two tensions are algebraically locked.
+
+theory:
+  classy:
+    extra_args:
+      use_dg: 'yes'
+      lensing: 'yes'
+      output: 'tCl,pCl,lCl,mPk'
+      l_max_scalars: 2700
+      P_k_max_h/Mpc: 1.0
+      N_ur: 2.0328
+      N_ncdm: 1
+      m_ncdm: 0.06
+      T_cmb: 2.7255
+      z_pk: 0.0
+
+likelihood:
+  planck_2018_lowl.TT:
+  planck_2018_lowl.EE:
+  planck_2018_highl_plik.TTTEEE_lite:
+  planck_2018_lensing.clik:
+  bao.sdss_dr12_consensus_bao:
+  bao.sdss_dr7_mgs:
+  bao.sixdf_2011_bao:
+  sn.pantheon:
+  H0.riess2022_local:
+
+params:
+  # Sampled cosmological parameters
+  omega_b:
+    prior:
+      min: 0.019
+      max: 0.025
+    ref:
+      dist: norm
+      loc: 0.022377
+      scale: 0.00015
+    proposal: 0.00015
+    latex: \omega_\mathrm{b}
+
+  omega_cdm:
+    prior:
+      min: 0.10
+      max: 0.14
+    ref:
+      dist: norm
+      loc: 0.12011
+      scale: 0.0011
+    proposal: 0.0011
+    latex: \omega_\mathrm{cdm}
+
+  theta_s_1e2:
+    prior:
+      min: 1.038
+      max: 1.044
+    ref:
+      dist: norm
+      loc: 1.0411
+      scale: 0.0003
+    proposal: 0.0003
+    latex: 100\theta_\mathrm{s}
+    drop: true
+
+  100*theta_s:
+    value: 'lambda theta_s_1e2: theta_s_1e2'
+    derived: false
+
+  ln10As:
+    prior:
+      min: 2.7
+      max: 3.4
+    ref:
+      dist: norm
+      loc: 3.0447
+      scale: 0.014
+    proposal: 0.014
+    latex: \ln(10^{10}A_\mathrm{s})
+    drop: true
+
+  ln10^{10}A_s:
+    value: 'lambda ln10As: ln10As'
+    derived: false
+
+  n_s:
+    prior:
+      min: 0.92
+      max: 1.00
+    ref:
+      dist: norm
+      loc: 0.96589
+      scale: 0.0044
+    proposal: 0.0044
+    latex: n_\mathrm{s}
+
+  tau_reio:
+    prior:
+      min: 0.004
+      max: 0.20
+    ref:
+      dist: norm
+      loc: 0.0543
+      scale: 0.0070
+    proposal: 0.0070
+    latex: \tau_\mathrm{reio}
+
+  # Derived parameters — these are PREDICTIONS in DG
+  H0:
+    latex: H_0
+  sigma8:
+    latex: \sigma_8
+  Omega_m:
+    latex: \Omega_\mathrm{m}
+  rs_drag:
+    latex: r_\mathrm{drag}
+
+# MCMC sampler
+sampler:
+  mcmc:
+    burn_in: 100
+    max_tries: 10000
+    Rminus1_stop: 0.05
+    Rminus1_cl_stop: 0.2
+
+output: chains/dg_combined

@@ -1,0 +1,23 @@
+--- /home/claude/class_extract/class_public-master/source/perturbations.c	2025-11-24 14:18:20.000000000 +0000
++++ /home/claude/class_dg_integrated/source/perturbations.c	2026-04-28 03:12:37.729816969 +0000
+@@ -6559,6 +6559,20 @@
+              ppt->error_message,
+              ppt->error_message);
+ 
++  /* Note: DG perturbation modifications are intentionally NOT applied here.
++   * The xi*R*phi^2 coupling effect on perturbations is more subtle than a
++   * simple delta_rho rescaling — it requires modifying the Poisson equation
++   * for the gravitational potential phi (Newtonian gauge) or the metric
++   * shear (synchronous gauge). A naive boost of delta_rho overshoots the
++   * physical effect because it amplifies BOTH the gravitational source AND
++   * the integral over time during structure formation.
++   *
++   * The current implementation captures the dominant DG effect through the
++   * background H(z) modification (in background.c), which propagates correctly
++   * to all distance-dependent observables (r_s, D_A, etc.). The remaining
++   * effect on sigma_8 from k-dependent G_eff(k) is computed analytically
++   * via the S(k) modulation in the post-processing (see paper appendix). */
++
+   /** - for scalar modes: */
+ 
+   if (_scalars_) {

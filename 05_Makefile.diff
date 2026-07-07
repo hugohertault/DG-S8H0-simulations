@@ -1,0 +1,53 @@
+--- /home/claude/class_extract/class_public-master/Makefile	2025-11-24 14:18:20.000000000 +0000
++++ /home/claude/class_dg_integrated/Makefile	2026-04-28 02:36:57.000000000 +0000
+@@ -9,7 +9,7 @@
+ 	if ! [ -e $(WRKDIR) ]; then mkdir $(WRKDIR) ; mkdir $(WRKDIR)/lib; fi;
+ 	touch build/.base
+ 
+-vpath %.c source:tools:main:test
++vpath %.c source:tools:main:test:dg_module
+ vpath %.o build
+ vpath %.opp build
+ vpath .base build
+@@ -65,8 +65,8 @@
+ CCFLAG += -D__CLASSDIR__='"$(CLASSDIR)"'
+ 
+ # where to find include files *.h
+-INCLUDES = -I../include
+-HEADERFILES = $(wildcard ./include/*.h)
++INCLUDES = -I../include -I../dg_module
++HEADERFILES = $(wildcard ./include/*.h) $(wildcard ./dg_module/*.h)
+ 
+ # automatically add external programs if needed. First, initialize to blank.
+ EXTERNAL =
+@@ -113,6 +113,8 @@
+ 
+ SOURCE = input.o background.o thermodynamics.o perturbations.opp primordial.opp fourier.o transfer.opp harmonic.opp lensing.opp distortions.o
+ 
++DG_SOURCE = dark_geometry.o dg_boltzmann.o
++
+ INPUT = input.o
+ 
+ PRECISION = precision.o
+@@ -159,6 +161,7 @@
+ 
+ C_TOOLS =  $(addprefix tools/, $(addsuffix .c,$(basename $(TOOLS))))
+ C_SOURCE = $(addprefix source/, $(addsuffix .c,$(basename $(SOURCE) $(OUTPUT))))
++C_DG_SOURCE = $(addprefix dg_module/, $(addsuffix .c,$(basename $(DG_SOURCE))))
+ C_TEST = $(addprefix test/, $(addsuffix .c,$(basename $(TEST_DEGENERACY) $(TEST_LOOPS) $(TEST_TRANSFER) $(TEST_FOURIER) $(TEST_PERTURBATIONS) $(TEST_THERMODYNAMICS))))
+ C_MAIN = $(addprefix main/, $(addsuffix .c,$(basename $(CLASS))))
+ C_ALL = $(C_MAIN) $(C_TOOLS) $(C_SOURCE)
+@@ -170,10 +173,10 @@
+ 
+ all: class libclass.a classy
+ 
+-libclass.a: $(TOOLS) $(SOURCE) $(EXTERNAL)
+-	$(AR)  $@ $(addprefix build/, $(TOOLS) $(SOURCE) $(EXTERNAL))
++libclass.a: $(TOOLS) $(SOURCE) $(DG_SOURCE) $(EXTERNAL)
++	$(AR)  $@ $(addprefix build/, $(TOOLS) $(SOURCE) $(DG_SOURCE) $(EXTERNAL))
+ 
+-class: $(TOOLS) $(SOURCE) $(EXTERNAL) $(OUTPUT) $(CLASS)
++class: $(TOOLS) $(SOURCE) $(DG_SOURCE) $(EXTERNAL) $(OUTPUT) $(CLASS)
+ 	$(CPP) $(OPTFLAG) $(OMPFLAG) $(LDFLAG) -o class $(addprefix build/,$(notdir $^)) -lm
+ 
+ test_loops: $(TOOLS) $(SOURCE) $(EXTERNAL) $(OUTPUT) $(TEST_LOOPS)

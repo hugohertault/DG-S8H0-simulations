@@ -1,0 +1,83 @@
+--- /home/claude/class_extract/class_public-master/source/background.c	2025-11-24 14:18:20.000000000 +0000
++++ /home/claude/class_dg_integrated/source/background.c	2026-04-28 03:08:52.019726686 +0000
+@@ -113,6 +113,8 @@
+  */
+ 
+ #include "background.h"
++#include "dark_geometry.h"
++#include <stdlib.h>
+ 
+ /**
+  * Background quantities at given redshift z.
+@@ -578,6 +580,32 @@
+       \f$ \rho_{class} = [8 \pi G \rho_{physical} / 3 c^2]\f$ */
+   pvecback[pba->index_bg_H] = sqrt(rho_tot-pba->K/a/a);
+ 
++  /** - DG: apply G_eff/G modulation to H(z) when DG is enabled.
++   *  The xi*R*phi^2 coupling renormalizes Newton's constant.
++   *  We use the thermodynamic profile based on the holographic saturation
++   *  ratio I(a) = e^{4*sigma}, which evolves smoothly from 0 (early)
++   *  to 1 (today, attractor of monoid).
++   *
++   *  Form:  I(a) = (a/a_eq) / sqrt(1 + (a/a_eq)^2)
++   *  Then:  G_eff/G = 1 + xi * I(a)
++   *
++   *  Properties:
++   *    - Deep radiation era (a << a_eq): I → 0, G_eff/G → 1 (no DG effect)
++   *    - At equality (a = a_eq): I = 1/sqrt(2) ≈ 0.707
++   *    - Today (a = 1, a >> a_eq): I → 1, G_eff/G → 1 + xi = 1.1
++   *
++   *  This is a Tier B physical profile, replacing the previous smoothstep
++   *  approximation. */
++  if (pba->use_dg == _TRUE_ && pba->dg_handle != NULL) {
++    dg_struct * pdg = (dg_struct *)pba->dg_handle;
++    double z_eq_local = (pba->z_eq > 0) ? pba->z_eq : 3402.0;
++    double a_eq_local = 1.0 / (1.0 + z_eq_local);
++    double a_ratio = a / a_eq_local;
++    double I_val = a_ratio / sqrt(1.0 + a_ratio * a_ratio);
++    double Geff_ratio = 1.0 + pdg->xi * I_val;
++    pvecback[pba->index_bg_H] *= sqrt(Geff_ratio);
++  }
++
+   /** - compute derivative of H with respect to conformal time */
+   pvecback[pba->index_bg_H_prime] = - (3./2.) * (rho_tot + p_tot) * a + pba->K/a;
+ 
+@@ -821,6 +849,24 @@
+              "Shooting failed, try optimising input_get_guess(). Error message:\n\n%s",
+              pba->shooting_error);
+ 
++  /* ============================================================================
++   * DARK GEOMETRY: allocate and initialize if enabled
++   * ============================================================================ */
++  if (pba->use_dg == _TRUE_) {
++    dg_struct * pdg = (dg_struct *)malloc(sizeof(dg_struct));
++    class_test(pdg == NULL, pba->error_message,
++               "DG: failed to allocate dg_struct");
++    if (dg_init(pdg, pba->background_verbose) != _SUCCESS_) {
++      free(pdg);
++      class_stop(pba->error_message, "DG initialization failed");
++    }
++    pba->dg_handle = (void*)pdg;
++    if (pba->background_verbose > 0) {
++      printf(" -> DG: framework initialized, all 10 identities verified\n");
++    }
++  }
++  /* ============================================================================ */
++
+   /** - assign values to all indices in vectors of background quantities */
+   class_call(background_indices(pba),
+              pba->error_message,
+@@ -864,6 +910,13 @@
+                     struct background *pba
+                     ) {
+ 
++  /* DG: free dg_handle if allocated */
++  if (pba->use_dg == _TRUE_ && pba->dg_handle != NULL) {
++    dg_free((dg_struct *)pba->dg_handle);
++    free(pba->dg_handle);
++    pba->dg_handle = NULL;
++  }
++
+   class_call(background_free_noinput(pba),
+              pba->error_message,
+              pba->error_message);

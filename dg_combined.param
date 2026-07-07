@@ -1,0 +1,88 @@
+#-----CLASS v3.x with Dark Geometry-----
+# MontePython input file for DG cosmology
+#
+# Usage:
+#   python montepython/MontePython.py run \
+#          -p input/dg_combined.param \
+#          -o chains/dg_combined \
+#          --conf default.conf \
+#          --N 10000
+#
+# Likelihoods used:
+#   Planck_lensing   (lensing reconstruction)
+#   Planck_highl_TTTEEE (high-l polarization)
+#   Planck_lowl_TT   (low-l temperature)
+#   Planck_lowl_EE   (low-l polarization)
+#   bao_smallz_2014  (BAO from SDSS)
+#   bao_boss_dr12    (BAO BOSS)
+#   Pantheon         (SNe Ia)
+#   sh0es            (Cepheid distance ladder)
+#
+# Notes:
+#   - In DG, sigma_8 and H_0 are NOT free parameters — they are predicted
+#     from d=3 once Omega_m, Omega_b, h, n_s, A_s, tau_reio are set.
+#   - The DG-specific parameters (beta, alpha_*, xi) are FIXED by d=3.
+#   - This .param treats DG as a one-bit toggle (use_dg = yes/no).
+#
+# Author: Hugo Hertault, Tahiti, 2026
+
+#------Experiments to test (separated with commas)-----
+
+data.experiments=['Planck_highl_TTTEEE_lite', 'Planck_lowl_TT', 'Planck_lowl_EE', 'Planck_lensing', 'bao_smallz_2014', 'bao_boss_dr12', 'Pantheon', 'sh0es']
+
+#------ Parameter list -------
+
+# data.parameters[class name] = [mean,    min,    max,   1-sigma, scale, role]
+# - if min/max set to -1, no boundary
+# - if scale = 1, parameter is in CLASS internal units (must check h vs H0!)
+# - role: 'cosmo', 'nuisance', or 'derived'
+
+# Cosmological parameters list
+
+data.parameters['omega_b']      = [  2.2377,   1.9,   2.5,    0.015,    0.01, 'cosmo']
+data.parameters['omega_cdm']    = [  0.1201,   0.10,  0.14,   0.0011,   1,    'cosmo']
+data.parameters['100*theta_s']  = [  1.04110,  1.038, 1.044,  0.00030,  1,    'cosmo']
+data.parameters['ln10^{10}A_s'] = [  3.0447,   2.7,   3.4,    0.014,    1,    'cosmo']
+data.parameters['n_s']          = [  0.96589,  0.92,  1.00,   0.0044,   1,    'cosmo']
+data.parameters['tau_reio']     = [  0.05430,  0.004, 0.20,   0.0070,   1,    'cosmo']
+
+# Note: H_0 is NOT a free parameter — it's derived from theta_s and the
+# cosmology. With DG, H_0 ≈ 73 km/s/Mpc emerges naturally from theta_s ≈ 0.04.
+# This is the central prediction: same theta_s, different H_0 between LCDM
+# and DG.
+
+# Derived parameters
+data.parameters['H0']           = [  0,        -1,    -1,     0,        1,    'derived']
+data.parameters['Omega_m']      = [  0,        -1,    -1,     0,        1,    'derived']
+data.parameters['sigma8']       = [  0,        -1,    -1,     0,        1,    'derived']
+data.parameters['rs_drag']      = [  0,        -1,    -1,     0,        1,    'derived']
+
+# Nuisance parameters of the Planck likelihoods
+# (See Planck wiki for full list — these are the minimum required)
+data.parameters['A_planck']     = [    1,        0.9,   1.1,    0.0025,   1,    'nuisance']
+
+#------ DG flag — fixes use_dg in CLASS ------
+# This is a CLASS-internal flag, not a free parameter. Set in arguments below.
+
+#------ Cosmo arguments -------
+
+# Use Dark Geometry: tells CLASS to use the modified background.
+data.cosmo_arguments['use_dg'] = 'yes'
+
+# Standard CLASS settings for cosmology runs
+data.cosmo_arguments['output'] = 'tCl,pCl,lCl,mPk'
+data.cosmo_arguments['lensing'] = 'yes'
+data.cosmo_arguments['l_max_scalars'] = 2700
+data.cosmo_arguments['P_k_max_h/Mpc'] = 1.0
+data.cosmo_arguments['k_per_decade_for_pk'] = 10
+data.cosmo_arguments['T_cmb'] = 2.7255
+data.cosmo_arguments['N_ur'] = 2.0328
+data.cosmo_arguments['N_ncdm'] = 1
+data.cosmo_arguments['m_ncdm'] = 0.06
+data.cosmo_arguments['z_pk'] = 0.0
+
+#------ MCMC settings -------
+
+#------- Number of points and acceptance rate
+data.N=10
+data.write_step=5

@@ -1,0 +1,30 @@
+--- /home/claude/class_extract/class_public-master/source/input.c	2025-11-24 14:18:20.000000000 +0000
++++ /home/claude/class_dg_integrated/source/input.c	2026-04-28 02:34:51.000000000 +0000
+@@ -1781,6 +1781,27 @@
+   ppt->has_cls = _FALSE_;
+   psd->has_distortions = _FALSE_;
+ 
++  /* ---- DARK GEOMETRY: parse use_dg flag ---- */
++  pba->use_dg = _FALSE_;
++  pba->dg_handle = NULL;
++  {
++    int flag_dg;
++    char string_dg[_ARGUMENT_LENGTH_MAX_];
++    class_call(parser_read_string(pfc, "use_dg", &string_dg, &flag_dg, errmsg),
++               errmsg, errmsg);
++    if (flag_dg == _TRUE_) {
++      if ((strstr(string_dg, "y") != NULL) ||
++          (strstr(string_dg, "Y") != NULL) ||
++          (strstr(string_dg, "1") != NULL)) {
++        pba->use_dg = _TRUE_;
++        if (pba->background_verbose > 0) {
++          printf(" -> Dark Geometry framework: ENABLED (d=3, all params from first principles)\n");
++        }
++      }
++    }
++  }
++  /* ---- end DG parsing ---- */
++
+   /** 1) List of output spectra requested */
+   /* Read */
+   class_call(parser_read_string(pfc,"output",&string1,&flag1,errmsg),

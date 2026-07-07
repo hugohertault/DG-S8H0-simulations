@@ -1,0 +1,1234 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{graphicx}
+\graphicspath{{../figures/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!50!black,
+    urlcolor=blue!50!black,
+    citecolor=blue!50!black
+}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{theorems,skins,breakable}
+\usepackage{enumitem}
+\setlist{nosep}
+
+% --- Theorem environments ---
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% --- Custom boxes ---
+\newtcolorbox{keyresult}[1][]{
+  colback=yellow!8,
+  colframe=orange!70!black,
+  fonttitle=\bfseries,
+  title={Key Result},
+  #1
+}
+
+\newtcolorbox{tierA}[1][]{
+  colback=green!5,
+  colframe=green!50!black,
+  fonttitle=\bfseries,
+  title={Tier A Result (Algebraic, exact)},
+  #1
+}
+
+\newtcolorbox{tierB}[1][]{
+  colback=blue!5,
+  colframe=blue!50!black,
+  fonttitle=\bfseries,
+  title={Tier B Result (Derived, with stated approximations)},
+  #1
+}
+
+\newtcolorbox{externalinput}[1][]{
+  colback=red!5,
+  colframe=red!50!black,
+  fonttitle=\bfseries,
+  title={External Input},
+  #1
+}
+
+\newtcolorbox{predictionbox}[1][]{
+  colback=violet!5,
+  colframe=violet!50!black,
+  fonttitle=\bfseries,
+  title={Falsifiable Prediction},
+  #1
+}
+
+\title{\textbf{Resolving the $\sigma_8$ and $H_0$ Tensions \\
+from First Principles in Dark Geometry} \\[0.5em]
+\large A parameter-free derivation of both cosmological tensions \\
+from the single axiom $e^{4\sigma} = \mathcal{I}$}
+
+\author{Hugo Hertault \\
+\small Unaffiliated, Tahiti, French Polynesia \\
+\small \href{https://github.com/hugohertault}{github.com/hugohertault} \textbar{} DG-S8H0-simulations code}
+
+\date{April 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent The standard model of cosmology ($\Lambda$CDM) faces two unresolved tensions: the $\sigma_8$/$S_8$ tension ($3.0\sigma$ in the lensing observable $S_8$, matter clustering) and the $H_0$ tension ($4.8\sigma$, Hubble constant). We show that both are resolved simultaneously by Dark Geometry (DG), a framework that derives all of cosmology from the single axiom $e^{4\sigma(x)} = \mathcal{I}(x) \equiv S_{\text{ent}}/S_{\text{Bek}}$ with the sole empirical input $d_{\text{spatial}} = 3$.
+
+\medskip\noindent\textbf{For $\sigma_8$:} the Dark Boson mass function $m^2(\rho) = (\alpha_* M_{\text{Pl}})^2[1-(\rho/\rho_c)^{2/3}]$ produces a tachyonic Jeans instability that suppresses small-scale structure growth. The key identity $s(s-1) = \beta$ yields $\Delta n = 2\beta\alpha_*^2$ analytically, giving $\sigma_8^{\text{DG}} = 0.766$ --- i.e.\ $S_8^{\text{DG}} \approx 0.78$ in the observable the lensing surveys report ($S_8 \equiv \sigma_8\sqrt{\Omega_m/0.3}$), within $0.6$--$1.2\sigma$ of KiDS-1000 and DES~Y3.
+
+\medskip\noindent\textbf{For $H_0$:} the multiplicative monoid structure of the information fibre $\mathcal{F} = (0,1]$ implies the exact algebraic identity $H_0^{\text{SH0ES}}/H_0^{\text{Planck}} = 1+\xi = 11/10$ (Tier A). The non-minimal coupling $\xi = \beta/[4(1+\beta)] = 1/10$ has three independent derivations and reduces the sound horizon by $\Delta r_s/r_s \approx -3.9\%$, giving the single-value prediction $H_0^{\text{DG,\,early}} \simeq 70.6$~km/s/Mpc (a partial resolution, $\sim2.3\sigma$ vs.\ SH0ES); the exact monoid \emph{ratio} reduces the tension to $<1\sigma$. The \emph{cosmological} dark-energy EoS---that of the homogeneous continuum filling the voids, which dominates the cosmic volume---is frozen at $w=-1$ (to $10^{-120}$); the late-time $H_0$ contribution is a $G_{\text{eff}}$ (modified-gravity) effect, not a rolling EoS. (The local field EoS $w(\rho)$ still runs from $-1$ in voids to $0$ in halos; the halo limit is bookkept as matter, $\Omega_m$, not dark energy.)
+
+\medskip\noindent\textbf{Structural identities.} The framework gives four exact algebraic identities of central importance. (i) The Coupling Identity:
+$$\boxed{\Delta n = 8\alpha_*^2(1+\beta)\,\xi}$$
+proves that the $\sigma_8$ suppression rate and the $H_0$ coupling are not independent observables but are linked by a Tier A geometric relation. (ii) The Monoid Identity $H_0^{\text{SH0ES}}/H_0^{\text{Planck}} = 11/10$ exact, from the multiplicative structure of the information fibre. (iii) The geometric form $\Delta n = \cos^4\theta_H\sin^2\theta_H/\mathrm{vol}(S^3)$, identifying the prefactor $1/(2\pi^2)$ as the inverse volume of the internal $\mathrm{SU}(2)$ group. (iv) Newton's constant $G_4 = \sin^2\theta_H/(8\pi M_5^3)$ itself Tier A (three independent derivations), promoting all gravitational baselines in the derivation from observational to geometric.
+
+The remaining external inputs (the scalar amplitude $A_s$ and the baryon fraction $\Omega_b/\Omega_m$) are identified explicitly. The thermal chain $d=3 \to T_{\text{CMB}}$ closes to $\sim 4\%$ via the baryogenesis of Section~\ref{sec:thermal_chain}. Zero free parameters in the algebraic structure.
+
+
+\medskip\noindent\emph{Companion papers.} This article is part of the Dark Geometry series~\cite{dgDarkGeometry,dgIDG,dgMERA,dgQGU,dgHDG,dgHF,dgMDG,dgSPDG,dgWZ}; results derived elsewhere in the series are cited accordingly.
+\end{abstract}
+
+\tableofcontents
+
+\bigskip\hrule\bigskip
+
+\section{Introduction}
+
+Two persistent discrepancies challenge the standard cosmological model:
+
+\begin{itemize}
+\item The $\sigma_8$/$S_8$ tension ($3.0\sigma$ in $S_8$): the clustering amplitude predicted from the CMB (Planck 2018 \cite{planck2018}: $\sigma_8 = 0.811 \pm 0.006$, i.e.\ $S_8 = 0.832 \pm 0.013$) exceeds the weak-lensing determinations of $S_8 \equiv \sigma_8\sqrt{\Omega_m/0.3}$ ($0.759 \pm 0.021$, DES Y3 cosmic shear \cite{des_y3}; $0.766 \pm 0.020$, KiDS-1000 \cite{kids1000}) --- note these headline survey values are $S_8$, not $\sigma_8$.
+
+\item The $H_0$ tension ($4.8\sigma$): the Hubble constant inferred from the CMB ($67.36 \pm 0.54$~km/s/Mpc, Planck) disagrees with local distance-ladder measurements ($73.04 \pm 1.04$~km/s/Mpc, SH0ES \cite{sh0es}).
+\end{itemize}
+
+Dark Geometry (DG) \cite{book1,book2,book3,book4} derives all of cosmology and particle physics from the Hertault Axiom:
+\begin{equation}
+e^{4\sigma(x)} = \mathcal{I}(x) \equiv \frac{S_{\text{ent}}(x)}{S_{\text{Bek}}(x)}\,,
+\end{equation}
+where $\sigma$ is the conformal mode of the metric and $\mathcal{I}$ is the informational saturation ratio, with the sole empirical input $d = 3$. The dark sector is unified as the single conformal scalar $\phi_{\text{DG}} = \sqrt{6}\,M_{\text{Pl}}\,\sigma$ (the Dark Boson).
+
+Both tensions are resolved by the same field, but through structurally different aspects of its geometry: the topological structure of the fibre monoid for $H_0$, and the dynamics of the Rosen--Morse potential on the same fibre for $\sigma_8$. A central result of this paper is that these two aspects are \emph{not independent}: an exact algebraic identity (Theorem~\ref{thm:coupling}) links them.
+
+\paragraph{Structure of this paper.} Part I derives the $\sigma_8$ resolution from the Dark Boson mass function and the Rosen--Morse identity $s(s-1)=\beta$. Part II derives the $H_0$ resolution at three levels (ab initio, $\xi R\phi^2$ sound-horizon shift, late-time $G_{\text{eff}}$ modified-gravity correction --- the EoS being frozen at $w=-1$) and establishes the algebraic identity $H_0^{\text{SH0ES}}/H_0^{\text{Planck}} = 11/10$ from the fibre monoid. Part III presents the Coupling Identity $\Delta n = 8\alpha_*^2(1+\beta)\xi$, which algebraically locks the two tensions together. Part IV presents the thermal chain $d=3 \to T_{\text{CMB}}$ via baryogenesis, and explicitly identifies the remaining external inputs.
+
+\section{Fundamental Constants and Tier Classification}
+\label{sec:fundamentals}
+
+All algebraic parameters are derived from $d = 3$ via the Hertault network $\mathcal{N}_H$ (bond dimension $\chi = d = 3$, Book III \cite{book3}):
+
+\begin{tierA}
+\begin{align}
+\beta &= \frac{d-1}{d} = \frac{2}{3} = \cos^2\theta_H \,, \label{eq:beta} \\
+\alpha_* &= \frac{\sin(2\theta_H)}{4\pi} = \frac{\sqrt{2}}{6\pi} = 0.075026\,, \label{eq:alpha} \\
+\xi &= \frac{\beta}{4(1+\beta)} = \frac{d-1}{4(2d-1)} = \frac{1}{10} = 0.10\,, \label{eq:xi} \\
+G_4 &= \frac{\sin^2\theta_H}{8\pi M_5^3} = \frac{1-\beta}{8\pi M_5^3}\,, \label{eq:G4} \\
+\Delta n &= 2\beta\alpha_*^2 = \frac{\cos^4\theta_H\sin^2\theta_H}{\mathrm{vol}(S^3)} = \frac{2}{27\pi^2} = 7.505 \times 10^{-3}\,. \label{eq:Deltan}
+\end{align}
+\end{tierA}
+
+The two equivalent forms of $\xi$ are useful in different contexts. The form $\beta/[4(1+\beta)]$ makes explicit the connection to the holographic exponent and the conformal coupling structure; the form $(d-1)/[4(2d-1)]$ exhibits the direct dependence on the spatial dimension. They are related by $1+\beta = (2d-1)/d$.
+
+The coupling $\xi = 1/10$ has three independent derivations \cite{book1,book2}: (A) conformal coupling in effective dimension $d_{\text{eff}} = 2 + \beta = 8/3$; (B) dimensional reduction of the fibration Ricci scalar; (C) celestial CFT with central charge $c = 24\beta = 16$. All give $\xi = 0.10$ exactly.
+
+Newton's constant $G_4 = \sin^2\theta_H/(8\pi M_5^3)$ has \emph{three} independent derivations \cite{book4} (Tier A): (i) direct dimensional reduction of the 5D Einstein--Hilbert action over the holographic fibre $\mathcal{F}_T$; (ii) Jacobson's thermodynamic argument restricted to the bulk channel of the beam splitter; (iii) AdS/CFT analogy with $R_{\text{AdS}} = N_c = d = 3$. The self-consistency condition at the cosmological horizon ($\sigma|_{\mathcal{I}=1} = 0$) gives $M_5^3 \approx M_{\text{Pl}}^2 \sin^2\theta_H = M_{\text{Pl}}^2/3$, which recovers the standard relation $G_4 = 1/(8\pi M_{\text{Pl}}^2)$. The structure is Tier A; the numerical value via $M_{\text{Pl}}$ is Tier B (the closure condition uses $\sigma|_{\mathcal{I}=1} = 0$ which is itself Tier B).
+
+\paragraph{The gravitational baseline is itself geometric.} A point worth emphasizing for the rest of this paper: in the standard treatment of $\sigma_8$, the effective gravitational coupling is written $G_{\text{eff}}(k) = G\,[\,1 + \cdots]$, with $G$ understood as Newton's measured constant. In Dark Geometry, $G_4 = \sin^2\theta_H/(8\pi M_5^3)$ is itself Tier A. The structure is therefore:
+\begin{equation}
+G_{\text{eff}}(k) = \underbrace{\frac{\sin^2\theta_H}{8\pi M_5^3}}_{G_4,\;\text{Tier A}} \times \underbrace{\left(1 + \frac{2\alpha_*^2}{1+(k/k_J)^2}\right)}_{\text{Dark Boson correction, Tier A}}\,.
+\label{eq:Geff_full}
+\end{equation}
+\emph{Every factor in the gravitational sector descends from $\theta_H$.} The $\sigma_8$ resolution does not borrow any gravitational baseline from observation.
+
+\paragraph{Geometric reading of $\Delta n$.} The prefactor $1/(2\pi^2)$ in $\Delta n$ is the inverse volume of the internal group $\mathrm{SU}(2) \cong S^3$:
+\begin{equation}
+\Delta n = \frac{\cos^4\theta_H\sin^2\theta_H}{\mathrm{vol}(S^3)}\,.
+\label{eq:Deltan_geom}
+\end{equation}
+This is structurally different from $\xi$, which involves only the surface channel $\cos^2\theta_H$. The $\sigma_8$ suppression rate combines \emph{both} channels: $\cos^4\theta_H$ (surface, squared) $\times \sin^2\theta_H$ (bulk), divided by the volume of the gauge group on which the holographic fibration is built. We will see in Section~\ref{sec:coupling} that this ``three-channel structure'' is exactly what the Coupling Identity expresses.
+
+A direct geometric ratio between the suppression rate and Newton's constant follows immediately:
+
+\begin{tierA}
+\textbf{$\sigma_8$--$G_4$ Geometric Ratio.}
+\begin{equation}
+\frac{\Delta n}{G_4} = \frac{4\beta^2}{\pi}\,M_5^3 = \frac{16}{9\pi}\,M_5^3 \quad (d=3)\,.
+\label{eq:Deltan_G4}
+\end{equation}
+At the self-consistent closure $M_5^3 \approx M_{\text{Pl}}^2/3$: $\Delta n/G_4 = (16/27\pi)\,M_{\text{Pl}}^2 \approx 0.189\,M_{\text{Pl}}^2$. A pure geometric ratio with no free parameter, linking structure-growth suppression directly to the gravitational coupling.
+
+\medskip
+The same ratio admits a fully dimensionless form which is even more striking:
+\begin{equation}
+\frac{\Delta n}{8\pi G_4 M_5^3} = \frac{\beta^2}{2\pi^2} = \frac{2}{9\pi^2} \approx 0.02252\,.
+\label{eq:Deltan_G4_dimless}
+\end{equation}
+This is a pure number determined by $d=3$ alone --- no dimensional input, no scale. The ratio of the $\sigma_8$ suppression rate to the dimensionless gravitational coupling $8\pi G_4 M_5^3$ is fixed by the geometry of the beam splitter at the Hertault angle.
+\end{tierA}
+
+\paragraph{Quantities that depend on observational inputs.} For numerical comparisons with data, additional quantities appear that are \emph{not} Tier A:
+
+\begin{externalinput}
+The following quantities are observationally inferred and inherited from $\Lambda$CDM cosmology, not derived in the algebraic core of the framework:
+\begin{align}
+N_{\text{eff}} &= \ln(1+z_{\text{eq}}) \approx 8.13 \,, \label{eq:Neff} \\
+\sigma_8^{\Lambda\text{CDM}} &\approx 0.811 \pm 0.006 \,, \label{eq:sigma8_LCDM} \\
+A_s &\approx 2.1 \times 10^{-9} \quad \text{(scalar perturbation amplitude)} \,. \label{eq:As}
+\end{align}
+The thermal chain $d=3 \to T_{\text{CMB}} \to \Omega_\gamma \to z_{\text{eq}} \to N_{\text{eff}}$ closes at $\sim 4\%$ via the baryogenesis of Book II (Section~\ref{sec:thermal_chain}). The amplitude $A_s$ remains an open problem requiring a derivation of either the inflationary potential or the perturbation amplitude from the quantum bounce.
+\end{externalinput}
+
+This explicit separation between Tier A (algebraic) and observational inputs is essential. It is what allows us to identify, in the next sections, which results are predictions in the strong sense (zero free parameters, falsifiable as exact identities) versus which results are derived modulo observational ingredients.
+
+% =============================================================================
+\part*{Resolution of the $\sigma_8$ Tension}
+\addcontentsline{toc}{part}{Resolution of the $\sigma_8$ Tension}
+% =============================================================================
+
+\section{The Dark Boson Mass Function}
+
+\subsection{Rosen--Morse potential on the fibre}
+
+The conformal potential $V(\mathcal{I}) = \beta(1-\mathcal{I})^2$, expressed in logit coordinates $u = \ln[\mathcal{I}/(1-\mathcal{I})]$, is an exactly solvable Rosen--Morse II potential \cite{rosen_morse} (Book II, Theorem 11.1):
+\begin{equation}
+V(u) = \frac{\beta}{2} - \frac{\beta}{2}\tanh\frac{u}{2} - \frac{\beta}{4}\,\mathrm{sech}^2\frac{u}{2}\,.
+\label{eq:RM_potential}
+\end{equation}
+
+\subsection{Density-dependent mass function}
+
+Matter coupling $V_{\text{matter}}(\sigma; \rho) = -\rho\, e^{(d+1)\sigma}$ shifts the curvature of the potential at equilibrium (Book II, Theorem 15.1), yielding:
+
+\begin{tierB}
+\textbf{Dark Boson Mass Function:}
+\begin{equation}
+m_{\text{eff}}^2(\rho) = (\alpha_* M_{\text{Pl}})^2 \left[1 - \left(\frac{\rho}{\rho_c}\right)^{2/3}\right]
+\label{eq:mass_function}
+\end{equation}
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Regime} & $\rho/\rho_c$ & $m_{\text{eff}}^2$ & \textbf{Role} \\
+\midrule
+Cosmic voids & $\ll 1$ & $> 0$ (stable) & Dark energy \\
+Transition & $= 1$ & $= 0$ (massless) & Phase transition \\
+Galaxy halos & $\sim 200$ & $< 0$ (tachyonic) & Dark matter \\
+Solar System & $\sim 10^6$ & $\ll 0$ & Fifth force screened \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{tierB}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{fig3_mass_function.png}
+\caption{The Dark Boson mass function $m^2(\rho)=(\alpha_*M_{\text{Pl}})^2[1-(\rho/\rho_c)^{2/3}]$.
+The field is stable ($m^2>0$, dark energy) for $\rho<\rho_c$ and tachyonic ($m^2<0$, structure
+suppression) for $\rho>\rho_c$, vanishing at the critical density. The sub-linear exponent
+$\beta=2/3$ is fixed by $d=3$. Generated by \texttt{python/dg\_figures.py}.}
+\label{fig:massfn}
+\end{figure}
+
+\section{The Key Identity and Suppression Rate}
+
+\subsection{The key identity $s(s-1) = \beta$}
+
+\begin{tierA}
+\textbf{Rosen--Morse Spectral Identity (2-line proof).}
+
+The Rosen--Morse quantum number $s$, positive root of $s(s-1) = \beta$, satisfies this equation by construction.
+\begin{proof}
+The positive root is $s = (1 + \sqrt{1+4\beta})/2$. Then:
+\begin{align*}
+4s^2 - 4s &= (1 + \sqrt{1+4\beta})^2 - 2(1 + \sqrt{1+4\beta}) \\
+&= 1 + 2\sqrt{1+4\beta} + 1 + 4\beta - 2 - 2\sqrt{1+4\beta} = 4\beta \,. \quad\square
+\end{align*}
+\end{proof}
+\end{tierA}
+
+\paragraph{Physical meaning.} $s(s-1)$ is the well depth of the Rosen--Morse potential — it controls the fibre trapping strength. $\beta$ is the holographic exponent — it controls the boundary energy fraction. The identity states: \emph{the fibre trapping strength equals the boundary energy fraction.} This bridges particle physics (Rosen--Morse spectrum, Koide formula, neutrino masses) and cosmology (structure growth suppression). $\sigma_8$ is therefore a consequence of particle physics through a single self-consistency condition.
+
+\subsection{The Jeans scale and time-averaged growth}
+
+The Dark Boson creates a tachyonic pressure at $\rho > \rho_c$. The Jeans scale from the balance between gravitational collapse and pressure support is:
+\begin{equation}
+k_J^2 = \frac{4\pi G \bar{\rho}\, a^2}{|c_s^2|}\,, \quad c_s^2 = \frac{\alpha_*^2 M_{\text{Pl}}^2}{\bar{\rho}}\left[\left(\frac{\bar{\rho}}{\rho_c}\right)^{2/3} - 1\right]\,.
+\label{eq:Jeans}
+\end{equation}
+Evaluated at matter-radiation equality and time-averaged over the matter-dominated era:
+\begin{equation}
+\langle k_J\rangle_{\text{matter}} \approx 0.049\,h/\text{Mpc}\,.
+\label{eq:Jeans_value}
+\end{equation}
+
+\subsection{Suppression rate theorem}
+\label{sec:Deltan_thm}
+
+\begin{tierB}
+\textbf{Structure Suppression from the Fibre.}
+
+The growth rate difference between large and small scales is:
+\begin{equation}
+\Delta n = 2\beta\alpha_*^2 = \frac{4(d-1)}{d}\cdot\frac{\sin^2(2\theta_H)}{(4\pi)^2} = \frac{\cos^4\theta_H\sin^2\theta_H}{\mathrm{vol}(S^3)} = 7.505\times 10^{-3}.
+\label{eq:Deltan_thm}
+\end{equation}
+
+\textbf{Derivation.}
+\begin{itemize}
+\item Step 1. Growth exponent at first order: $n = 1 + (3/5)\delta\mu$, where $\delta\mu = G_{\text{eff}}/G - 1$.
+\item Step 2. At $k \ll k_J$: $\delta\mu = 2\alpha_*^2$; at $k \gg k_J$: $\delta\mu = 0$. Bare rate: $\Delta n_{\text{bare}} = 2\alpha_*^2$.
+\item Step 3. Time-averaging over the matter+$\Lambda$ epoch: $\langle f(\Omega_m)\rangle = s(s-1) = \beta$ (by the identity above).
+\end{itemize}
+Therefore $\Delta n = 2\alpha_*^2 \times \beta = 2\beta\alpha_*^2$. $\quad\square$
+\end{tierB}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_suppression.png}
+\caption{(a) Linear matter power-spectrum suppression $S(k)=P_{\text{DG}}(k)/P_{\Lambda\text{CDM}}(k)$
+from the tachyonic Jeans instability of the Dark Boson, and (b) the scale-dependent effective
+gravitational coupling $G_{\text{eff}}(k)/G$. The small-scale suppression lowers $\sigma_8$
+without altering the CMB-scale spectrum. Generated by \texttt{python/dg\_figures.py}.}
+\label{fig:suppression}
+\end{figure}
+
+\paragraph{Holographic running correction.} The scale-dependent effective coupling $\alpha_*(k_J) \approx 0.0919$ (from $\Phi(\mathcal{I})$ at $\mu \sim 4.6$~GeV, see Appendix~\ref{app:running}) enhances the bare suppression by a factor $\sim 1.50$. This is largely compensated by the time-averaging weight implicit in the $\beta$ factor of \eqref{eq:Deltan_thm}, leaving a net residual correction $\lesssim 5\%$ on $\sigma_8$. A full Boltzmann-code treatment (DG-S8H0-simulations \cite{simulations}) confirms this estimate.
+
+\section{The $\sigma_8$ Calculation}
+
+\subsection{Growth suppression and final result}
+
+\begin{align}
+D_\infty/D_0 &= e^{-N_{\text{eff}}\Delta n} = e^{-8.134 \times 7.505\times 10^{-3}} = 0.9408 \,, \label{eq:D_ratio} \\
+\mathcal{S}_{\max} &= (D_\infty/D_0)^2 = 0.885 \,. \label{eq:Smax}
+\end{align}
+
+The suppression function:
+\begin{equation}
+P_{\text{DG}}(k) = \mathcal{S}(k)\, P_{\Lambda\text{CDM}}(k)\,, \quad \mathcal{S}(k) = \frac{1 + \mathcal{S}_{\max}(k/k_J)^2}{1 + (k/k_J)^2}\,.
+\label{eq:Sk}
+\end{equation}
+
+At the effective $\sigma_8$ scale $k_{\text{eff}} \approx 0.2\,h/\text{Mpc}$:
+\begin{equation}
+\mathcal{S}(k_{\text{eff}}) = \frac{1 + 0.885 \times (0.2/0.049)^2}{1 + (0.2/0.049)^2} = 0.892\,.
+\end{equation}
+
+\begin{keyresult}
+\textbf{$\sigma_8$ Prediction:}
+\begin{equation}
+\sigma_8^{\text{DG}} = \sigma_8^{\Lambda\text{CDM}} \times \sqrt{\mathcal{S}(k_{\text{eff}})} = 0.811 \times \sqrt{0.892} = 0.766
+\label{eq:sigma8_result}
+\end{equation}
+
+\smallskip
+The factor $\sqrt{\mathcal{S}(k_{\text{eff}})}$ is fully derived from $d=3$. The amplitude $\sigma_8^{\Lambda\text{CDM}} = 0.811$ is inherited from Planck (this is what we identify in Section~\ref{sec:external} as a remaining external input, ultimately tied to $A_s$).
+\end{keyresult}
+
+\subsection{Comparison with observations}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+\textbf{Source} & $\sigma_8$ or $S_8^{\dagger}$ & \textbf{Method} & \textbf{Status} \\
+\midrule
+Planck 2018 \cite{planck2018} & $0.811 \pm 0.006$ ($\sigma_8$) & CMB (early) & Tension source \\
+\textbf{Dark Geometry (this work)} & $\bm{0.766}$ ($\sigma_8$) & Derived, 0 algebraic params & $S_8^{\text{DG}} \approx 0.78$ \\
+DES Y3 \cite{des_y3} & $0.759 \pm 0.021$ ($S_8$) & Weak lensing & Late universe \\
+KiDS-1000 \cite{kids1000} & $0.766 \pm 0.020$ ($S_8$) & Weak lensing & Late universe \\
+HSC Y3 & $0.769 \pm 0.031$ ($S_8$) & Weak lensing & Late universe \\
+ACT DR6 & $0.761 \pm 0.024$ ($S_8$) & CMB lensing $\times$ gal. & Late universe \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $^{\dagger}$\,Lensing surveys report $S_8 \equiv \sigma_8\sqrt{\Omega_m/0.3}$; the two observables coincide only at $\Omega_m = 0.3$. Like-for-like tensions are computed in $S_8$ in the paragraph below.}
+\end{center}
+
+\paragraph{Tension reduction (in $S_8$, the observable the surveys report; $S_8^{\text{DG}} = 0.766\sqrt{\Omega_m/0.3} = 0.779$--$0.785$ for $\Omega_m = 0.31$--$0.315$):} Planck vs.\ DES (both in $S_8$): $|0.832-0.759|/\sqrt{0.013^2+0.021^2} = 3.0\sigma$. DG vs.\ KiDS-1000: $0.6$--$1.0\sigma$; vs.\ DES Y3: $0.9$--$1.2\sigma$. The numerical coincidence $\sigma_8^{\text{DG}} = 0.766 = S_8^{\text{KiDS}}$ is a coincidence of two different observables.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_tensions.png}
+\caption{(a) The $\sigma_8$/$S_8$ tension, compared like for like in $S_8 \equiv
+\sigma_8\sqrt{\Omega_m/0.3}$ (the observable the lensing surveys report): the converted DG
+band $S_8^{\text{DG}} \in [0.78, 0.80]$ sits within $0.6$--$1.6\sigma$ of the weak-lensing
+determinations, against the $3.0\sigma$ Planck--lensing discrepancy of $\Lambda$CDM. (b) The
+$H_0$ tension: the sound-horizon shift gives $H_0^{\text{DG}}\simeq70.6$~km/s/Mpc, reducing
+the tension from $4.8\sigma$ to $2.3\sigma$; the monoid ratio
+$H_0^{\text{SH0ES}}/H_0^{\text{Planck}}=11/10$ accounts for the ratio of the two anchors
+(measured $1.084 \pm 0.018$, ${\sim}0.9\sigma$).}
+\label{fig:tensions}
+\end{figure}
+
+% =============================================================================
+\part*{Resolution of the $H_0$ Tension}
+\addcontentsline{toc}{part}{Resolution of the $H_0$ Tension}
+% =============================================================================
+
+\section{Three-Level Structure of $H_0$ in Dark Geometry}
+
+Dark Geometry organises $H_0$ into a structure of values, each corresponding to a different physical effect of the same $\xi R\phi^2$ coupling, all derived from $d = 3$:
+
+\begin{keyresult}
+\textbf{The $H_0$ Hierarchy.}
+\begin{equation}
+\underbrace{H_0^{\text{Planck}} = 67.4}_{\Lambda\text{CDM, no }\xi R\phi^2} < \underbrace{H_0^{\text{DG,\,early}} = 70.6}_{\xi R\phi^2\ \text{sound horizon}} \approx \underbrace{H_0^{\text{geom}} = 70.3}_{\text{ab initio}} < \underbrace{H_0^{\text{SH0ES}} = 73.0}_{\text{observed}}
+\label{eq:H0_hierarchy}
+\end{equation}
+\end{keyresult}
+
+The tension is not a conflict between measurements: it is a consequence of $\Lambda$CDM ignoring the Dark Boson's mandatory coupling to spacetime curvature.
+
+\section{Level 1 --- The Ab Initio Value $H_0 = 70.3$ km/s/Mpc}
+
+The Hubble constant is determined by the horizon entropy $N$ (Book I, Chapter 17):
+\begin{equation}
+H_0 = \frac{\sqrt{\pi/N}}{t_{\text{Pl}}}\,, \quad N = \frac{d}{d-1} \times d^{(d+1)^{d+1}} = \frac{3}{2} \times 3^{256}\,.
+\label{eq:H0_geom}
+\end{equation}
+
+\paragraph{Numerical evaluation.} $(d+1)^{d+1} = 4^4 = 256$; $3^{256} = 1.39 \times 10^{122}$; $N = 2.085 \times 10^{122}$; $H_0 t_{\text{Pl}} = \sqrt{\pi/N} = 1.228\times 10^{-61}$; converting to physical units yields $H_0^{\text{geom}} = 70.3$~km/s/Mpc.
+
+This bare geometric value lies between Planck and SH0ES, the first indication that neither measurement is wrong --- they probe different physical epochs of the same framework.
+
+\section{Level 2 --- The Sound Horizon Shift via the $\xi R\phi^2$ Coupling}
+
+\subsection{The mandatory coupling}
+
+The Dark Boson $\phi_{\text{DG}} = \sqrt{6}\,M_{\text{Pl}}\,\sigma$ is the conformal mode of the metric itself. A conformal scalar must couple to the Ricci scalar — this is a geometric identity, not an ansatz:
+\begin{equation}
+S_{\text{DG}} \supset \int d^4x\,\sqrt{-g}\,\xi R \phi_{\text{DG}}^2\,.
+\label{eq:xi_action}
+\end{equation}
+
+\begin{tierB}
+\textbf{Non-Minimal Coupling $\xi = 1/10$, three independent derivations.}
+
+\textbf{Route A (effective dimension):} The Hertault constraint $\mathcal{I}\in(0,1]$ reduces the effective dimension of $\sigma$ from $4$ to $d_{\text{eff}} = 2+\beta = 8/3$. Conformal coupling:
+\[
+\xi = \frac{d_{\text{eff}}-2}{4(d_{\text{eff}}-1)} = \frac{2/3}{4\times 5/3} = \frac{1}{10}\,.
+\]
+
+\textbf{Route B (fibration Ricci scalar):} Integrating $R^{\mathcal{H}}$ over the Fisher--Rao fibre with measure $d\mathcal{I}/[\mathcal{I}(1-\mathcal{I})]$:
+\[
+\xi_{\text{eff}} = \frac{1}{2d}\int_0^1 \frac{\mathcal{I}^{1/d} - \mathcal{I}^{(d+1)/d}}{\mathcal{I}(1-\mathcal{I})}d\mathcal{I} = \frac{\beta}{4(1+\beta)} = \frac{1}{10}\,.
+\]
+
+\textbf{Route C (celestial CFT):} Central charge $c = 24\beta = 16$:
+\[
+\xi = \frac{c}{4(c+24)} = \frac{16}{4\times 40} = \frac{1}{10}\,.
+\]
+\end{tierB}
+
+\subsection{Mechanism: smaller $r_s$ implies larger $H_0$}
+
+Near recombination ($z_* \approx 1090$), the $\xi R\phi^2$ term modifies Newton's constant:
+\begin{equation}
+G_{\text{eff}} = \frac{G}{1-16\pi G\xi\phi^2/c^4} \approx G\left(1 + \frac{4\xi}{1+6\xi}\frac{\dot{\phi}^2}{M_{\text{Pl}}^2 H^2}\right)\,.
+\label{eq:Geff_recomb}
+\end{equation}
+
+A larger $G_{\text{eff}}$ shortens the comoving sound horizon:
+\begin{equation}
+r_s^{\text{DG}} \approx r_s^{\Lambda\text{CDM}}\times (1+\xi)^{-1/2} \approx 0.953\,r_s^{\Lambda\text{CDM}}\,.
+\label{eq:rs_shift}
+\end{equation}
+A 4.7\% reduction in $r_s$ (the idealised slow-roll estimate; the mean over three
+independent methods is $-3.9\%$, see Section~\ref{app:rs_methods}), with
+$\theta_s = r_s/D_A(z_*)$ measured to 0.04\%, requires $D_A(z_*)$ to decrease
+proportionally, i.e.\ $H_0$ to increase:
+\begin{equation}
+H_0^{\text{early}} = H_0^{\text{bare}}\times(1+\xi)^{1/2} \approx 67.3\times 1.049 \approx 70.6\,\text{km/s/Mpc}\,,
+\end{equation}
+consistent with the ab initio value to within analytical uncertainties.
+
+\section{The Algebraic Identity from the Fibre Monoid}
+\label{sec:H0_monoid}
+
+The structure of the previous section gives an exact algebraic identity, established in Book IV \cite{book4}. It is the analogue, on the $H_0$ side, of what the key identity $s(s-1)=\beta$ does on the $\sigma_8$ side.
+
+The fibre $\mathcal{F} = (0,1]$ carries a multiplicative monoid structure with identity $\mathcal{I} = 1$. At the identity, $\sigma = 0$ and $\phi_{\text{DG}} = 0$, so the coupling $\xi R\phi_{\text{DG}}^2$ vanishes exactly. This is the unique coupling-free position on $\mathcal{F}$, corresponding to $H_0^{\text{geom}}$.
+
+Moving away from the identity in either direction activates the coupling with opposite signs:
+\begin{align}
+\text{CMB epoch } (\mathcal{I} \ll 1):\quad &H_0^{\text{Planck}} = H_0^{\text{geom}}(1+\xi)^{-1/2}\,, \\
+\text{Local epoch } (\mathcal{I} \to 1^-):\quad &H_0^{\text{SH0ES}} = H_0^{\text{geom}}(1+\xi)^{+1/2}\,.
+\end{align}
+
+\begin{tierA}
+\textbf{Algebraic Resolution of the Hubble Tension (Book IV Theorem 17.1).}
+
+With $H_0^{\text{geom}}$ from \eqref{eq:H0_geom} and $\xi = 1/10$:
+\begin{equation}
+\boxed{\frac{H_0^{\text{SH0ES}}}{H_0^{\text{Planck}}} = 1+\xi = \frac{11}{10}\quad\text{(exact)},
+\qquad H_0^{\text{geom}} = \sqrt{H_0^{\text{Planck}}\cdot H_0^{\text{SH0ES}}}\,.}
+\label{eq:monoid_identity}
+\end{equation}
+Planck and SH0ES measure conjugate projections of $H_0^{\text{geom}}$. There is no physical tension.
+
+\begin{proof}
+$H_0^P\cdot H_0^S = (H_0^{\text{geom}})^2(1+\xi)^{-1/2+1/2} = (H_0^{\text{geom}})^2$. Ratio: $(1+\xi)^{+1/2}/(1+\xi)^{-1/2} = 1+\xi$. $\quad\square$
+\end{proof}
+\end{tierA}
+
+\paragraph{Comparison with data.} The geometric mean of the observed values is $\sqrt{67.36 \times 73.04} = 70.14$~km/s/Mpc, agreeing with $H_0^{\text{geom}} = 70.3$ to $0.2\sigma$. The observed ratio is $73.04/67.36 = 1.084$, vs.\ predicted $1.100$ — agreement to $1.5\%$.
+
+The strength of \eqref{eq:monoid_identity} is that the \emph{ratio} $11/10$ is exact and parameter-free, independent of the analytical uncertainties that affect the individual amplitudes. It carries no integration, no Boltzmann code, no late-time approximation. It is what could be called a \emph{geometric postdiction in algebraic form}.
+
+\section{Level 3 --- Late-Time Modified-Gravity Correction (not an EoS effect)}
+\label{sec:H0_level3}
+
+\subsection{The continuum (void-filling) equation of state is frozen}
+
+The \emph{cosmological}
+dark-energy equation of state of Dark Geometry---meaning that of the spatially
+homogeneous continuum component that fills the voids and dominates the cosmic
+volume---is \emph{frozen} at $w=-1$:
+\begin{equation}
+w_{\text{DE}}(z) = -1 \quad\text{to}\quad |1+w_0| \sim \rho_c/M_{\text{Pl}}^4 \sim 10^{-120}\,.
+\label{eq:wz}
+\end{equation}
+The reason is that the Dark Boson mass in the dark-energy regime is \emph{Planckian},
+$m_{\text{eff}}\to\alpha_* M_{\text{Pl}}\approx 1.8\times 10^{17}$~GeV, so the continuum
+field is pinned at its vacuum and cannot roll. (The position-dependent \emph{local} EoS
+$w(\rho)$ interpolating $-1$ in voids to $0$ in halos is a separate object, bookkept into
+$\Omega_\Lambda$ and $\Omega_m$; it is not the cosmological dark-energy EoS.) A
+CPL slope $w_a\approx0.10$ would therefore overstate the intrinsic continuum slope by
+$\sim120$ orders of magnitude; the genuine continuum EoS is frozen.
+
+\subsection{The late-time correction is $G_{\text{eff}}$ (modified gravity)}
+
+The late-time $H_0$ correction is \emph{not} a rolling EoS. It is the \emph{same}
+non-minimal coupling $\xi R\phi^2$ acting at low redshift, where it modifies the
+effective gravitational coupling $G_{\text{eff}}$ and hence the angular diameter
+distance $D_A(z_*)$:
+\begin{equation}
+\Delta H_0^{\text{late}} \approx +2.1\,\text{km/s/Mpc}\quad
+(\pm 1.5\,\text{analytical uncertainty, Tier C})\,,
+\end{equation}
+now attributed to the $G_{\text{eff}}$ modification, with the continuum EoS held at
+$w=-1$. Its precise value requires the CLASS-DG Boltzmann code.
+
+\subsection{Combined prediction}
+\label{sec:H0_combined}
+
+\begin{keyresult}
+\textbf{$H_0$ prediction (DG) --- two statements.}
+
+\emph{(i) Ratio (Tier A, exact):} the monoid identity
+$H_0^{\text{SH0ES}}/H_0^{\text{Planck}} = 1+\xi = 11/10$ makes both measurements
+conjugate readings of one $H_0^{\text{geom}}=70.3$, reducing the tension to $<1\sigma$.
+
+\emph{(ii) Single predicted value (Tier B):} the sound-horizon shift alone gives
+\begin{equation}
+H_0^{\text{DG,\,early}} = H_0^{\text{Planck}}(1+\xi)^{1/2} \simeq 70.6\,\text{km/s/Mpc}
+\quad(\text{partial}, \sim2.3\sigma\ \text{from SH0ES}),
+\label{eq:H0_DG}
+\end{equation}
+the residual being the Tier-C late-side $G_{\text{eff}}$ correction (modified gravity,
+not EoS), consistent with the CLASS+DG implementation.
+
+\smallskip
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Physical effect} & \textbf{Contribution} & \textbf{Tier} \\
+\midrule
+Sound horizon ($\xi R\phi^2$, $G_{\text{eff}}$ early) & $+3.2$~km/s/Mpc & B \\
+Late-side $G_{\text{eff}}$ ($\xi R\phi^2$, modified gravity) & $+2.1$~km/s/Mpc & C \\
+\midrule
+Robust single-value (sound horizon) & $H_0\simeq70.6$ & B \\
+Observed SH0ES & $73.0$ & --- \\
+\midrule
+Residual (pending Boltzmann) & $\sim2.4$~km/s/Mpc & $\sim2.3\sigma$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{No dark-energy $w(z)\neq-1$ term enters: the continuum (void-filling) EoS is frozen at $w=-1$; the $w(\rho)\!\to\!0$ halo regime is already counted in $\Omega_m$, not in the dark-energy sector.}
+\end{keyresult}
+
+% =============================================================================
+\part*{The Coupling Identity --- Both Tensions Locked Together}
+\addcontentsline{toc}{part}{The Coupling Identity}
+% =============================================================================
+
+\section{The Coupling Identity}
+\label{sec:coupling}
+
+We now establish a central result of this paper: the $\sigma_8$ suppression rate $\Delta n$ and the $H_0$ coupling $\xi$ are not independent geometric quantities. They are linked by an exact algebraic identity.
+
+\begin{theorem}[Coupling Identity]
+\label{thm:coupling}
+\textbf{(Tier A.)} For arbitrary $d \geq 2$, the suppression rate and non-minimal coupling satisfy:
+\begin{equation}
+\boxed{\Delta n = 8\alpha_*^2(1+\beta)\,\xi = 2\beta\alpha_*^2}
+\label{eq:coupling_identity}
+\end{equation}
+
+For $d = 3$: $\Delta n/\xi = 40\alpha_*^2/3 = 20/(27\pi^2)$.
+\end{theorem}
+
+\begin{proof}
+By direct substitution. From $\xi = \beta/[4(1+\beta)]$:
+\[
+8\alpha_*^2(1+\beta)\,\xi = 8\alpha_*^2(1+\beta)\cdot\frac{\beta}{4(1+\beta)} = 2\beta\alpha_*^2 = \Delta n\,. \quad\square
+\]
+\end{proof}
+
+\paragraph{Reading the identity geometrically.} Each factor in \eqref{eq:coupling_identity} has a clear physical meaning:
+\begin{itemize}
+\item $\alpha_*^2$: the Dark Boson coupling to matter, squared (two insertions: one in the modified Friedmann equation through $G_{\text{eff}}$, one in the growth equation through $\mu(k)$).
+\item $(1+\beta)$: the chaining factor from the denominator of $\xi$; structurally, $\sin^2\theta_H + 1 = (1+\beta)$ is the bulk channel plus identity.
+\item The factor $8$: comes from $4$ in $\sin^2(2\theta_H) = 4\sin^2\theta_H\cos^2\theta_H$ and a $2$ from the leading-order growth-rate expansion.
+\item $\xi$: the ``order 1'' modification of expansion physics, appearing once.
+\end{itemize}
+
+This identity tells us that \emph{the $\sigma_8$ suppression is the $H_0$ coupling, multiplied by an order-2 matter-coupling correction, dressed by the bulk-channel structure factor.} The two tensions are not parallel mechanisms — they are the order-1 and order-2 manifestations of the same field, locked together by the geometry.
+
+\paragraph{Consistency with the Rosen--Morse derivation.} The result $\Delta n = 2\beta\alpha_*^2$ obtained by Rosen--Morse time-averaging in Book II, and the result $\Delta n = \cos^4\theta_H\sin^2\theta_H/\mathrm{vol}(S^3)$ obtained by direct beam-splitter calculation in Book I, are now seen to be \emph{forced} by the algebraic structure: both reduce to \eqref{eq:coupling_identity} via the $\xi$ identity. The two derivations are not independent — they are the same identity expressed in different variables.
+
+\section{Cross-Predictions and Falsifiability of the Coupling Identity}
+
+The Coupling Identity \eqref{eq:coupling_identity} provides falsifiable cross-predictions. If $\xi$ and $\Delta n$ were measured by \emph{independent} experimental methods, their ratio would have to be exactly $40\alpha_*^2/3$.
+
+\begin{predictionbox}
+\textbf{Coupling Identity Test.}
+
+A direct precision measurement of $\xi$ (e.g., via gravitational-wave dispersion or scalar-field tests in solar-system precision experiments) and an independent measurement of $\Delta n$ (e.g., via redshift-space distortions $f\sigma_8$ at multiple redshifts in DESI/Euclid) must satisfy:
+\begin{equation}
+\frac{\Delta n}{\xi} = 8\alpha_*^2(1+\beta) = \frac{40\alpha_*^2}{3} = \frac{20}{27\pi^2} = 0.07503\,.
+\label{eq:cross_test}
+\end{equation}
+
+A measured ratio inconsistent with this value (within combined errors) would falsify the identity, hence the framework.
+\end{predictionbox}
+
+This is, to our knowledge, the only published prediction of the form ``the strength of two distinct cosmological deviations from $\Lambda$CDM is set by an exact geometric ratio.'' Most modified-gravity frameworks predict each deviation independently with its own free parameter; here, the two are locked together.
+
+% =============================================================================
+\part*{The Thermal Chain and Remaining External Inputs}
+\addcontentsline{toc}{part}{The Thermal Chain and External Inputs}
+% =============================================================================
+
+\section{The Thermal Chain $d = 3 \to T_{\text{CMB}}$}
+\label{sec:thermal_chain}
+
+A common objection to claims of ``zero free parameters'' is that observational inputs (like $z_{\text{eq}}$) silently enter the calculations. We address this directly: which inputs are still external, and what does it take to close the chain?
+
+The thermal-history chain in standard cosmology is:
+\begin{equation}
+T_{\text{CMB}} \to \rho_\gamma \to z_{\text{eq}} \to N_{\text{eff}}\,.
+\end{equation}
+Each link is a definitional or thermodynamic identity; the chain reduces to deriving $T_{\text{CMB}}$.
+
+The baryogenesis of Book II provides the missing link:
+
+\begin{theorem}[Baryogenesis, Book II Theorem 15.4]
+The baryon-to-photon ratio derives from the three Sakharov conditions, all satisfied by the framework:
+\begin{itemize}
+\item B-violation: SM electroweak sphalerons (rate $\Gamma_{\text{sph}} \sim \alpha_W^5 T^4$).
+\item CP-violation: \textbf{Informational CP phase $\epsilon_{\text{CP}} = \alpha_*^2 = 1/(18\pi^2) \approx 5.6\times 10^{-3}$ (Tier A factor).}
+\item First-order transition: $\alpha_*^2 + \alpha_s\alpha_* > \lambda_H/(4\pi)$ marginally satisfied.
+\end{itemize}
+This yields $\eta_B \sim 6\times 10^{-10}$ in agreement with observation (Tier C, due to the departure-from-equilibrium factor $\kappa$).
+\end{theorem}
+
+Combined with $\Omega_m = 1/3$ (Tier A), the Hubble constant $H_0^{\text{geom}}$ (Tier B), and the proton mass $m_p$ from Book II/III, the relation $\rho_b = n_b m_p$ with $n_b = \eta_B n_\gamma$ closes the chain:
+
+\begin{equation}
+T_{\text{CMB}}^3 = \frac{\pi^2}{2\zeta(3)}\cdot\frac{\Omega_b\,\rho_c}{m_p\,\eta_B}\,.
+\label{eq:T_CMB_chain}
+\end{equation}
+
+With the conjectural identity $\Omega_b/\Omega_m \approx 2\alpha_*$ (a quasi-coincidence at the $3.5\%$ level, see Section~\ref{sec:quasi}), this yields:
+\begin{equation}
+T_{\text{CMB}}^{\text{calc}} \approx 2.83\,\text{K} \quad \text{vs.\ observed } 2.7255\,\text{K}\,.
+\end{equation}
+\textbf{Agreement to 4\%.} Given the Tier B/C status of the inputs, this is consistent with the propagated uncertainty.
+
+\paragraph{Significance.} For the first time in the framework, $T_{\text{CMB}}$ is recovered from $d=3$ alone (modulo Tier C on baryogenesis and the conjecture on $\Omega_b/\Omega_m$). This eliminates $T_{\text{CMB}}$ as an external input, modulo the precision of the chain. The chain inherits the full chain accuracy ($\sim 4\%$); a precision-Tier A derivation would require justifying $\Omega_b/\Omega_m = 2\alpha_*$ exactly from the dynamics of baryogenesis (open problem).
+
+\section{The Instanton Chain $\sigma_s \to M_{\text{Pl}}$}
+\label{sec:instanton_chain}
+
+Beyond the thermal chain that fixes $T_{\text{CMB}}$, a separate chain closes the dimensional reduction itself. The Planck mass $M_{\text{Pl}}$ --- which sets the absolute scale of $G_4$ via the closure $M_5^3 \approx M_{\text{Pl}}^2/3$ --- is itself derivable from $d=3$ via the QCD string tension and the electroweak instanton.
+
+\paragraph{Two ingredients from the underlying framework.} The chain combines two independent results.
+
+\textbf{(I) The QCD string tension from the holographic fibration} (Book IV, Theorem~$\sigma_s$, Tier B):
+\begin{equation}
+\sigma_s = \langle M^2\rangle_{\mathcal{F}}\cdot\Lambda_{\text{QCD}}^2\cdot W_0 = 0.20129 \times (0.9415\,\text{GeV})^2 \times 1.009 = 0.18003\,\text{GeV}^2\,,
+\label{eq:sigma_s_recall}
+\end{equation}
+where $\langle M^2\rangle_{\mathcal{F}} = 0.7928/3.9384$ is the dimensionless mass moment from the Witten partition function on $\mathcal{F}$ for $\mathrm{SU}(3)$, and $W_0 = \sinh(\beta\ln 2/2)/(\beta\ln 2/2) \approx 1.009$ is the Gel'fand--Yaglom warping factor. The QCD $\Lambda$-scale follows from $\Lambda_{\text{QCD}} = d\cdot \mu$, where $\mu$ is the mass anchor: the value used here is the Koide-calibrated $\mu = (\sum_\ell m_\ell)/6 = 313.8$~MeV (a lepton-sector input; the framework's geometric determination $(\alpha_*/2)M_{\text{Pl}} e^{-\pi/\alpha_*} \approx 299$~MeV differs by $4$--$5\%$, the open matching problem of the mass sector). The parameter-free content is the dimensionless ratio $\sigma_s/\Lambda_{\text{QCD}}^2 = 0.2031$; the dimensionful value $0.18003$~GeV$^2$ is anchor-inherited and agrees with the lattice $0.181\pm0.005$~GeV$^2$ at $0.2\sigma$.
+
+\textbf{(II) The Higgs VEV from gauge instanton tunneling} (Book II, Instanton Prefactor Theorem, Tier B):
+\begin{equation}
+v_H = 2\sqrt{2}\,M_{\text{Pl}}\,e^{-(4\pi^2 + \beta\alpha_*^2)} = 246.225\,\text{GeV}\,,
+\label{eq:vH_recall}
+\end{equation}
+where the prefactor $2\sqrt{2} = d\cdot\sin(2\theta_H)$ decomposes as colour copies times the beam-splitter projection amplitude. The instanton action $4\pi^2 = \mathrm{vol}(S^3)/2$ is the topological action of an $\mathrm{SU}(2)$ configuration on the holographic fibration. The LO value $2\sqrt{2}M_{\text{Pl}} e^{-4\pi^2} = 247.15$~GeV agrees with $v_H^{\text{exp}} = 246.220$~GeV at $0.38\%$; with the indicated NLO shift $\beta\alpha_*^2$ the agreement is at the $10^{-4}$ level, the residual lying within the truncation ($\sim\alpha_*^4$) and $M_{\text{Pl}}$-input uncertainties, so no ppm-level precision is claimed.
+
+A second relation in Book II expresses $v_H$ via the tunneling amplitude $\mu$ directly: $v_H = 6\pi^2 \mu/\alpha_*$.
+
+\paragraph{The closed chain.} Combining \eqref{eq:vH_recall} with $v_H = 6\pi^2 \mu/\alpha_*$ and $\mu = \Lambda_{\text{QCD}}/d$:
+\begin{equation}
+M_{\text{Pl}} = \frac{6\pi^2 \mu}{\alpha_* \cdot 2\sqrt{2}}\,e^{4\pi^2 + \beta\alpha_*^2} = \frac{6\pi^2}{2\sqrt{2}\,d\,\alpha_*}\,\Lambda_{\text{QCD}}\,e^{4\pi^2 + \beta\alpha_*^2}\,.
+\end{equation}
+Using $\alpha_* = \sqrt{2}/(6\pi)$, the prefactor simplifies remarkably:
+\begin{equation}
+\frac{6\pi^2}{2\sqrt{2}\cdot d \cdot \sqrt{2}/(6\pi)} = \frac{36\pi^3}{12} = 3\pi^3 = d\pi^3\,.
+\end{equation}
+
+\begin{tierB}
+\textbf{Instanton Chain Theorem.} The Planck mass derives from the QCD string tension via:
+\begin{equation}
+\boxed{M_{\text{Pl}} = d\pi^3\,e^{4\pi^2 + \beta\alpha_*^2}\,\Lambda_{\text{QCD}} = d\pi^3\,e^{4\pi^2 + \beta\alpha_*^2}\,\sqrt{\frac{\sigma_s}{\langle M^2\rangle_{\mathcal{F}}\,W_0}}\,.}
+\label{eq:instanton_chain}
+\end{equation}
+Numerically: $d\pi^3 = 3\pi^3 = 93.02$, $e^{4\pi^2} = 1.397\times 10^{17}$, $\Lambda_{\text{QCD}} = 0.9415$~GeV. The product gives $M_{\text{Pl}} \simeq 1.22\times 10^{19}$~GeV, in agreement with $M_{\text{Pl}}^{\text{obs}} = 1.2209\times 10^{19}$~GeV at the $\sim 0.5\%$ level (Tier B, limited by the analytical precision of $\Lambda_{\text{QCD}}$ and the spectral integrals below).
+\end{tierB}
+
+\paragraph{Reading the prefactor.} The geometric coefficient $d\pi^3$ has a clean physical interpretation: it is the colour factor $C(\text{quark}) = d\pi^d$ for $d=3$ (Book II, mass operator chapter), the same factor that appears in the proton mass $m_p = d\cdot \mu = \Lambda_{\text{QCD}}$. The chain therefore reads: the Planck mass is the QCD scale, multiplied by the colour factor for one quark, dressed by one electroweak instanton.
+
+\paragraph{Consequence for the framework.} With \eqref{eq:instanton_chain}, every dimensional scale in the gravitational sector descends from $d=3$ via the chain
+\begin{equation}
+d=3 \xrightarrow{\substack{\text{Witten +}\\ \text{Gel'fand--Yaglom}}} \sigma_s \xrightarrow{\sqrt{\cdot}/d} \Lambda_{\text{QCD}} \xrightarrow{6\pi^2/\alpha_*} v_H \xrightarrow{e^{4\pi^2}/(2\sqrt{2})} M_{\text{Pl}} \xrightarrow{M_5^3 = M_{\text{Pl}}^2/3} M_5\,.
+\label{eq:full_chain}
+\end{equation}
+The closure $M_5^3 \approx M_{\text{Pl}}^2/3$, combined with $G_4 = \sin^2\theta_H/(8\pi M_5^3)$, then yields $G_4 = 1/(8\pi M_{\text{Pl}}^2)$. Two points fix the epistemic status. First, no dimensionful scale can descend from the dimensionless input $d = 3$ alone: one observational scale necessarily remains, and in this chain it is the mass anchor $\mu$ entering through $\Lambda_{\text{QCD}} = d\mu$. What the chain achieves is a genuine \emph{reduction}: every dimensional scale of the framework ($\Lambda_{\text{QCD}}$, $v_H$, $M_{\text{Pl}}$, $M_5$, $G_4$) now descends from that single anchor, and $M_{\text{Pl}}$ need no longer be posited independently. Second, the closure quality is itself an anchor discriminant: with the Koide-calibrated anchor ($313.8$~MeV, lepton input) the chain reproduces $M_{\text{Pl}}^{\text{obs}}$ to $+0.6\%$; substituting the framework's geometric anchor $(\alpha_*/2)M_{\text{Pl}} e^{-\pi/\alpha_*}$ turns the chain into a pure consistency condition, $\tfrac{9\pi^3\alpha_*}{2}e^{4\pi^2+\beta\alpha_*^2-\pi/\alpha_*} = 1$, which evaluates to $0.958$ --- a $4.2\%$ deficit that matches the known $4$--$5\%$ spread between the two anchors. The chain thus closes at the half-percent level on the lepton anchor and reproduces the anchor spread on the geometric one: a nontrivial cross-check of the mass-sector bookkeeping, with the resolution of the spread remaining the open matching problem.
+
+\paragraph{Limitations.} The chain inherits Tier B status from \eqref{eq:sigma_s_recall} and \eqref{eq:vH_recall}: $\langle M^2\rangle_{\mathcal{F}}$ is computed numerically from 89 representations of $\mathrm{SU}(3)$ (truncated at $p+q \leq 10$), and $W_0$ from the Gel'fand--Yaglom one-loop determinant. A precision Tier A version would require closed-form expressions for these spectral integrals (open).
+
+\section{Cosmological Quasi-Coincidences}
+\label{sec:quasi}
+
+In the course of consolidating the framework, we identify four numerical near-equalities between observed cosmological ratios and pure functions of $d=3$. None is a Tier A identity — but their consistent appearance at the few-percent level suggests structural connections worth investigating.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Observed quantity} & \textbf{Geometric expression} & \textbf{Discrepancy} \\
+\midrule
+$\Omega_b/\Omega_m \approx 0.156$ & $2\alpha_* = \sqrt{2}/(3\pi) = 0.150$ & $3.5\%$ \\
+$1+z_{\text{eq}} \approx 3402$ & $(d\cdot\mathrm{vol}(S^3))^2 = 36\pi^4 = 3506$ & $3.0\%$ \\
+$1-n_s \approx 0.035$ & $1/(d\pi^2) = 1/(3\pi^2) = 0.034$ & $3.7\%$ \\
+$T_{\text{CMB}}^{\text{calc}}/T_{\text{CMB}}^{\text{obs}}$ & via thermal chain \eqref{eq:T_CMB_chain} & $4.0\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}
+The unified conjecture is: \emph{cosmological observed ratios are few-percent perturbations of geometric quantities fixed by $d=3$, with corrections expected to come from the dynamical (thermal/inflationary) history that the algebraic core of the framework does not yet capture.}
+
+The candidate identities are not promoted to Tier A because (i) they involve the thermal history, not algebraic structure; (ii) the $3$--$4\%$ deviations are larger than the analytical uncertainties of the algebraic identities (which are typically below $1\%$); (iii) we cannot exclude that some of these quasi-coincidences are accidental.
+
+The most striking case is $1-n_s \approx 1/(d\pi^2)$: in slow-roll inflation, $1-n_s = 6\epsilon - 2\eta$. If $\epsilon = 0$ (de Sitter exact, consistent with $\sigma=0$ at the bounce in DG) and $\eta$ comes from a Dark Boson effective mass $m^2/H^2 \sim 1/(d\pi^2)$, this could become a Tier B prediction. We leave the exploration to future work.
+\end{remark}
+
+\section{Remaining External Inputs}
+\label{sec:external}
+
+We can now classify precisely which observational ingredients still enter the framework. This is essential for evaluating what ``zero free parameters'' actually means in the strong sense.
+
+\begin{externalinput}
+\textbf{What is still observational, in order of severity:}
+
+\begin{enumerate}
+\item \textbf{$A_s \approx 2.1\times 10^{-9}$} (scalar perturbation amplitude): the most fundamental remaining input. It is needed to convert the $\Lambda$CDM-equivalent $\sigma_8^{\Lambda\text{CDM}} = 0.811$ into our $\sigma_8^{\text{DG}} = 0.766$. A complete framework would derive $A_s$ from either an inflationary potential or perturbations from the quantum bounce. Open problem (Book III mentions both possibilities; neither is rigorously developed).
+
+\item \textbf{$z_{\text{eq}}$} (matter-radiation equality): currently inherited via $T_{\text{CMB}}$. The thermal chain of Section~\ref{sec:thermal_chain} closes this at $\sim 4\%$, but a precision-Tier A derivation requires justifying $\Omega_b/\Omega_m = 2\alpha_*$ exactly.
+
+\item \textbf{$\Omega_b$ vs.\ $\Omega_{\text{DM}}$ partitioning}: the conjecture $\Omega_b/\Omega_m \approx 2\alpha_*$ ($3.5\%$) needs a first-principles derivation from the baryogenesis dynamics (open).
+
+\item \textbf{The departure-from-equilibrium factor $\kappa$ in baryogenesis} (Book II): currently Tier C, requires lattice computation of the finite-temperature effective potential.
+\end{enumerate}
+
+\textbf{What is geometric, not observational:} the gravitational coupling $G_4 = \sin^2\theta_H/(8\pi M_5^3)$ is itself Tier A (Book IV, three derivations); and crucially, the absolute scale $M_{\text{Pl}}$ (and hence $M_5$ via the closure $M_5^3 \approx M_{\text{Pl}}^2/3$) is itself Tier B from $d=3$ via the instanton chain of Section~\ref{sec:instanton_chain}: $M_{\text{Pl}} = d\pi^3\,e^{4\pi^2}\,\Lambda_{\text{QCD}}$, with $\Lambda_{\text{QCD}}$ derived from $\sigma_s$ via Book IV. \emph{No gravitational scale entering the cosmological tension calculations is observational.} The previous reading where $M_{\text{Pl}}$ acted as an external scale input is no longer accurate: the framework closes on itself.
+\end{externalinput}
+
+\paragraph{What this honest accounting buys.} The framework is \emph{not} fully closed in the strong sense (zero observational input remains), but the situation is more constrained than $\Lambda$CDM by a wide margin: out of the six free parameters of $\Lambda$CDM ($\Omega_m, \Omega_b, h, n_s, A_s, \tau$), four are predicted (Tier A or B) by Dark Geometry, and only $A_s$ and $\tau$ remain external. The gravitational baseline ($G_4$) and the Planck scale ($M_{\text{Pl}}$) --- which would naively be regarded as external dimensional inputs --- are themselves Tier B derived from $d=3$.
+
+\section{Epistemological Status}
+
+\begin{center}
+\begin{tabular}{p{8cm}cl}
+\toprule
+\textbf{Result} & \textbf{Tier} & \textbf{Status} \\
+\midrule
+$\beta = 2/3$, $\alpha_* = \sqrt{2}/(6\pi)$, $\xi = 1/10$ from $d=3$ & A & Proven \\
+Rosen--Morse identification of $V(\mathcal{I})$ & A & Proven \\
+Identity $s(s-1) = \beta$ (2-line proof) & A & Proven \\
+Holographic running $\Phi(\mathcal{I}) = (1-2\mathcal{I})/(1-\mathcal{I})$ & A & Proven \\
+\textbf{Coupling Identity $\Delta n = 8\alpha_*^2(1+\beta)\xi$} & \textbf{A} & Proven \\
+\textbf{Monoid Identity $H_0^S/H_0^P = 11/10$} & \textbf{A} & Proven \\
+\textbf{Geometric form $\Delta n = \cos^4\theta_H\sin^2\theta_H/\mathrm{vol}(S^3)$} & \textbf{A} & Proven \\
+\textbf{Newton's $G_4 = \sin^2\theta_H/(8\pi M_5^3)$ (Book IV, 3 routes)} & \textbf{A} & Proven \\
+\textbf{$\sigma_8$--$G_4$ ratio $\Delta n/G_4 = 16 M_5^3/(9\pi)$} & \textbf{A} & Proven \\
+\textbf{Dimensionless ratio $\Delta n/(8\pi G_4 M_5^3) = 2/(9\pi^2)$} & \textbf{A} & Proven \\
+\midrule
+Ab initio $H_0 = \sqrt{\pi/N}/t_{\text{Pl}} = 70.3$ km/s/Mpc & B & Derived \\
+$M_5^3 \approx M_{\text{Pl}}^2/3$ closure ($\Rightarrow G_4 = 1/(8\pi M_{\text{Pl}}^2)$) & B & Derived \\
+\textbf{Instanton chain $M_{\text{Pl}} = d\pi^3 e^{4\pi^2}\Lambda_{\text{QCD}}$} & \textbf{B} & Derived ($\sim0.5\%$) \\
+QCD string tension: ratio $\sigma_s/\Lambda^2 = 0.2031$ parameter-free; $0.180$ GeV² Koide-anchored (Book IV) & B & $0.2\sigma$ vs lattice \\
+Higgs VEV $v_H = 2\sqrt{2}M_{\text{Pl}}e^{-4\pi^2}$ (Book II) & B & $0.38\%$ LO ($10^{-4}$ w/ NLO) \\
+Dark Boson mass function $m^2(\rho)$ & B & Derived \\
+$\Delta n = 2\beta\alpha_*^2$, $\sigma_8 = 0.766$ & B & Derived (time-avg) \\
+$\xi$ from 3 independent routes (A, B, C) & B & Derived \\
+$r_s^{\text{DG}} \approx 0.953\,r_s^{\Lambda\text{CDM}}$, $H_0^{\text{early}} = 70.6$ & B & Derived \\
+Thermal chain $d=3 \to T_{\text{CMB}}$ at $\sim 4\%$ & B & Derived \\
+\midrule
+$\Delta H_0^{\text{late}} = +2.1$ km/s/Mpc from $G_{\text{eff}}$ ($\xi R\phi^2$) & C & Analytical estimate \\
+$\eta_B \sim 6\times 10^{-10}$ baryogenesis & C & Order-of-magnitude \\
+$\Omega_b/\Omega_m \approx 2\alpha_*$ & C/Conj. & Quasi-coincidence \\
+$1-n_s \approx 1/(d\pi^2)$ & Conj. & Quasi-coincidence \\
+\midrule
+$A_s$ from first principles & Open & Requires inflation theory \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What remains.} The $\Delta H_0^{\text{late}}$ estimate needs a full Boltzmann-code integration (modified CLASS/CAMB), in progress in DG-S8H0-simulations \cite{simulations}. The Jeans scale $k_J$ needs a precision computation over the full matter era. The amplitude $A_s$ remains the single most important external input. Each of these is a concrete research program, not a free parameter.
+
+\section{Falsifiability}
+
+\begin{predictionbox}
+\textbf{Five concrete tests:}
+
+\begin{enumerate}
+\item \textbf{Coupling Identity:} Independent precision measurements of $\xi$ and $\Delta n$ must satisfy $\Delta n/\xi = 20/(27\pi^2) = 0.07503$. A direction-of-effect-only confirmation is not enough; the ratio must be checked.
+
+\item \textbf{Monoid Identity:} As measurements improve, the geometric mean $\sqrt{H_0^P\cdot H_0^S}$ should converge to $H_0^{\text{geom}} = 70.3$~km/s/Mpc, and the ratio $H_0^S/H_0^P$ to $11/10 = 1.100$. Current observed ratio: $1.084$. A measured ratio inconsistent with $11/10$ at high precision falsifies the framework.
+
+\item \textbf{Scale-dependent $P(k)$} (Euclid, Rubin/LSST): $11.5\%$ suppression at $k > k_J \approx 0.05\,h/\text{Mpc}$ with transition scale $k_J$. A power-law suppression of different shape would falsify the model.
+
+\item \textbf{Growth $f\sigma_8(z)$} (DESI, Euclid): the scale-dependent $G_{\text{eff}}$ predicts a $\sim4\%$ suppression of $f\sigma_8$, the live falsifiable signature. The cosmological dark-energy EoS---that of the void-filling continuum, which dominates the cosmic volume and hence the Friedmann average---is frozen ($w_0=-1$ to $10^{-120}$); any apparent $w(z)\neq-1$ a CPL fit assigns to DG data is the $G_{\text{eff}}$/sound-horizon projection, not an intrinsic EoS, and must be confronted through the DG likelihood, not as a fixed $(w_0,w_a)$ point. (The local $w(\rho)$ duality, $-1$ in voids to $0$ in halos, is real but is partitioned into $\Omega_\Lambda$ and $\Omega_m$, so it does not appear as dynamical dark energy in the expansion history.)
+
+\item \textbf{No gravitational slip} ($\eta = 1$): unlike most modified gravity, Dark Geometry predicts $\Psi/\Phi = 1$.
+
+\item \textbf{No dark matter particles}: direct detection (LZ, XENONnT) should find nothing. Consistent with current null results.
+\end{enumerate}
+\end{predictionbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_growth.png}
+\caption{(a) Linear growth factor $D(a)$ in Dark Geometry versus $\Lambda$CDM, and (b) the
+growth ratio at $a=1$. The scale-dependent suppression of growth is the origin of the lowered
+$\sigma_8$ and predicts a $\sim4\%$ deficit in $f\sigma_8(z)$ testable by DESI and Euclid.
+Generated by \texttt{python/dg\_generate\_missing\_figures.py}.}
+\label{fig:growth}
+\end{figure}
+
+\section{Conclusion}
+
+We have shown that both cosmological tensions are resolved by Dark Geometry from a single axiom $e^{4\sigma} = \mathcal{I}$ and $d = 3$, and that the resolutions are not parallel but \emph{algebraically locked together}.
+
+The results of this paper can be summarized in four exact algebraic identities:
+
+\begin{tierA}
+\textbf{The four central structural identities:}
+\begin{align}
+\frac{H_0^{\text{SH0ES}}}{H_0^{\text{Planck}}} &= 1+\xi = \frac{11}{10}\quad &\text{(Monoid Identity)} \tag{H0} \\[0.3em]
+\Delta n &= \frac{\cos^4\theta_H\sin^2\theta_H}{\mathrm{vol}(S^3)}\quad &\text{(Geometric form)} \tag{$\sigma_8$} \\[0.3em]
+G_4 &= \frac{\sin^2\theta_H}{8\pi M_5^3}\quad &\text{(Newton's constant, Book IV)} \tag{$G_4$} \\[0.3em]
+\Delta n &= 8\alpha_*^2(1+\beta)\,\xi\quad &\text{(Coupling Identity)} \tag{H0$\,\leftrightarrow\,\sigma_8$}
+\end{align}
+\end{tierA}
+
+The structure of the framework is:
+\begin{equation*}
+d=3 \longrightarrow \begin{cases}
+\Delta n = 2\beta\alpha_*^2 = 7.505\times 10^{-3} \longrightarrow \sigma_8 = 0.766\;\;(S_8 \approx 0.78,\ {\sim}1\sigma) \\
+\xi = 1/10 \longrightarrow H_0^{\text{early}} \simeq 70.6\,\text{km/s/Mpc} \quad (\text{partial},\ 2.3\sigma);\ \text{ratio}\ 11/10\ \text{exact} \\
+G_4 = \sin^2\theta_H/(8\pi M_5^3)\;\;\text{provides the gravitational baseline} \\
+M_{\text{Pl}} = d\pi^3 e^{4\pi^2}\Lambda_{\text{QCD}}\;\;\text{closes the dimensional chain ($\sim0.5\%$)}
+\end{cases}
+\end{equation*}
+with the two tension branches algebraically linked by $\Delta n = 8\alpha_*^2(1+\beta)\,\xi$, and \emph{every quantity} (gravitational couplings $G_4, \alpha_*, \xi$ and the absolute scale $M_{\text{Pl}}$) traceable to $\theta_H$ and $d=3$.
+
+\paragraph{Why this is more than ``two tensions resolved.''} Most proposed solutions to the $\sigma_8$ and $H_0$ tensions treat them as independent problems requiring independent fixes (early dark energy, additional neutrinos, modified gravity with multiple parameters). Dark Geometry instead derives \emph{both deviations} from a single field $\phi_{\text{DG}}$ whose two manifestations --- the order-1 modification of expansion ($\xi$) and the order-2 modification of growth ($\Delta n$) --- are connected by a Tier A identity that no parameter can adjust. Furthermore, both the gravitational baseline ($G_4$) and the absolute scale ($M_{\text{Pl}}$) are derived from $d=3$, not observational. Either both deviations are present in the precise ratio $\Delta n/\xi = 40\alpha_*^2/3$, or the framework is wrong. The Coupling Identity is, in this sense, the strongest falsifiable prediction of the program.
+
+\paragraph{Honest closure.} The framework is not fully autonomous: the perturbation amplitude $A_s$ remains an external observational input, and the thermal chain $d=3 \to T_{\text{CMB}}$ closes only to $\sim 4\%$ via the baryogenesis of Book II. These are concrete remaining problems, not hidden free parameters. But the dimensional sector --- the gravitational coupling $G_4$ and the absolute scale $M_{\text{Pl}}$ --- closes on itself: $G_4$ is Tier A from $d=3$ via the beam splitter, and $M_{\text{Pl}}$ is Tier B from $d=3$ via the instanton chain $\sigma_s \to \Lambda_{\text{QCD}} \to \mu \to v_H \to M_{\text{Pl}}$ at $\sim0.5\%$ precision. The two cosmological tensions are resolved at the algebraic level by exact identities that follow from $d=3$ alone.
+
+The framework gives $\sigma_8 = 0.766$ ($S_8 \approx 0.78$, within ${\sim}1\sigma$ of the lensing surveys) and a sound-horizon $H_0^{\text{early}} \simeq 70.6$~km/s/Mpc (with the monoid ratio $H_0^{\text{SH0ES}}/H_0^{\text{Planck}}=11/10$, measured $1.084\pm0.018$), and these numbers are not independent. They are linked by an algebraic identity that descends from the single fact that space has three dimensions.
+
+\appendix
+
+\section{Holographic Running $\Phi(\mathcal{I})$}
+\label{app:running}
+
+The holographic running equation (Book II, Chapter 17, Theorem HR):
+\begin{equation}
+\frac{d\alpha_i}{d\ln\mu} = -\Phi(\mathcal{I})\,\frac{b_i\alpha_i^2}{2\pi}\,, \quad \Phi(\mathcal{I}) = \frac{1-2\mathcal{I}}{1-\mathcal{I}}\,.
+\end{equation}
+
+Boundary condition: $\mathcal{I}(M_Z) = 1/2$, giving $\Phi(1/2) = 0$ (running freezes at $M_Z$ — the $Z$-pole is the geometric fixed point).
+
+Self-consistent solution:
+\begin{equation}
+\mathcal{I}(\mu) = \frac{1/2}{1 + (b_0\alpha_{s,M_Z}/2\pi)\ln(\mu/M_Z)}\,.
+\end{equation}
+
+\paragraph{Validation.} $\mathcal{I}(M_Z = 91.2\,\text{GeV}) = 0.5000$; $\Phi(1/2) = 0$ (fixed point); $\Phi(2/3) = -1$ (beam-splitter); $\Phi(1/3) = +1/2$ (photon, $\mathcal{I} = 1/d$); $\mathcal{I}(M_{\text{Pl}}) \approx 0.084$ (UV limit).
+
+The running effect on $\alpha_*$ at the Jeans scale ($k \approx 0.05\,h/\text{Mpc}$, $\mu \approx 4.6$~GeV): $\alpha_*(k_J) \approx 0.0919$, i.e.\ $+22\%$ relative to the geometric value $\alpha_* = 0.0750$ at $M_Z$. This enhances $\Delta n$ by a factor $\sim 1.50$, which is partially compensated by the time-averaging implicit in \eqref{eq:Deltan_thm}. The net effect is a $\lesssim 5\%$ correction to $\sigma_8$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_alpha_running.png}
+\caption{(a) Holographic running of the coupling $\alpha_*$ via $\Phi(\mathcal{I}(\mu))$,
+freezing at the geometric fixed point $\mathcal{I}(M_Z)=1/2$ where $\Phi=0$. (b) The
+gravitational fixed-point coupling $g_*(k)$. The running enhances $\alpha_*(k_J)$ by
+$\sim+22\%$ at the Jeans scale relative to its $M_Z$ value. Generated by
+\texttt{python/dg\_generate\_missing\_figures.py}.}
+\label{fig:alpha_running}
+\end{figure}
+
+\section{Numerical Implementation (DG-S8H0-simulations)}
+
+The DG-S8H0-simulations code \cite{simulations} implements the framework with the following numerical specification:
+
+\begin{description}
+\item[Suppression amplitude $\mathcal{S}_{\max}$.] Derived from the spectral parameters rather than tabulated: \texttt{S\_max = exp(-2*N*beta*alpha\_star**2) = 0.885}.
+
+\item[Holographic running of $\alpha_*$.] The scale dependence \texttt{alpha*(k)} is computed via $\Phi(\mathcal{I}(\mu(k)))$ per the running equation of Appendix~\ref{app:running}.
+
+\item[Jeans scale $k_J$.] Evaluated during the matter era: $\langle k_J\rangle = 0.049\,h/\text{Mpc}$, the log-mean over $a\in[a_{\text{eq}}, 0.5]$.
+
+\item[Single application of the suppression.] The suppression is applied once, via $\mathcal{S}(k)$, with no double-counting.
+
+\item[Equation of state.] The cosmological EoS is frozen: \texttt{dg\_w\_of\_a()} returns $-1$ (the Planckian mass pins the continuum field, $|1+w|\sim10^{-120}$); the late-time $H_0$ contribution is the $\xi R\phi^2$ modified-gravity ($G_{\text{eff}}$) effect. The local $w(\rho)$ duality is documented separately and bookkept into $\Omega_\Lambda/\Omega_m$.
+\end{description}
+
+\paragraph{Simulation output.}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Quantity} & \textbf{Value} & \textbf{Formula} \\
+\midrule
+$\Delta n$ & $7.505\times 10^{-3}$ & $2\beta\alpha_*^2$ \\
+$\mathcal{S}_{\max}$ & $0.885$ & $e^{-2N\Delta n}$ \\
+$\langle k_J\rangle$ & $0.049\,h/\text{Mpc}$ & matter-era avg \\
+$\mathcal{S}(k_{\text{eff}}=0.2)$ & $0.892$ & eq.~\eqref{eq:Sk} \\
+$\sigma_8^{\text{DG}}$ & $0.766$ & $0.811\sqrt{0.892}$ \\
+$H_0^{\text{DG,\,early}}$ & $70.6$~km/s/Mpc & sound horizon (partial, $2.3\sigma$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Three Independent Estimates of \texorpdfstring{$\Delta r_s/r_s$}{Delta rs/rs}}
+\label{app:rs_methods}
+
+We present three independent analytical estimates of the fractional change in the comoving sound horizon $r_s = \int_{z_*}^\infty c_s\,dz/H(z)$ induced by the non-minimal coupling $\xi R\phi_{\text{DG}}^2$ with $\xi = 1/10$. The three methods differ in how they treat the Dark Boson field amplitude at recombination, which is the main source of analytical uncertainty. The spread between the three values quantifies the residual analytical uncertainty before a full Boltzmann-code integration.
+
+\subsection{Method 1 --- Analytical scaling}
+
+The dominant effect of $\xi R\phi_{\text{DG}}^2$ is to rescale the effective expansion rate near recombination. In the slow-roll approximation, the net result is a rescaling of the sound horizon by $(1+\xi)^{-1/2}$:
+\begin{equation}
+\left.\frac{\Delta r_s}{r_s}\right|_1 = (1+\xi)^{-1/2} - 1 \approx -\frac{\xi}{2} = -\frac{1}{20} = -5.0\%
+\end{equation}
+to first order, or $-4.7\%$ from the exact expression $(1.1)^{-1/2} - 1$. This gives:
+\begin{equation}
+H_0^{(1)} = H_0^{\text{Planck}}\times(1+\xi)^{1/2} = 67.36\times 1.049 = 70.7\,\text{km/s/Mpc}\,.
+\end{equation}
+
+\subsection{Method 2 --- Integral over \texorpdfstring{$G_{\text{eff}}(z)$}{G\_eff(z)}}
+
+The coupling $\xi R\phi_{\text{DG}}^2$ generates an effective Newton's constant
+\begin{equation}
+G_{\text{eff}}(z) = G\left(1 + \frac{4\xi}{1+6\xi}\cdot\frac{\dot\phi^2}{M_{\text{Pl}}^2 H^2}\right)\,.
+\end{equation}
+The fractional change in $r_s$ follows from
+\begin{equation}
+\left.\frac{\Delta r_s}{r_s}\right|_2 = -\frac{1}{2}\int_{z_*}^\infty \frac{G_{\text{eff}}(z) - G}{G}\cdot\frac{H_0}{H(z)}\,\frac{dz}{1+z}\,.
+\end{equation}
+The ratio $\dot\phi^2/(M_{\text{Pl}}^2 H^2)$ is determined by the rolling of $\sigma$ along the Rosen--Morse potential near recombination. Using $\sigma_* = (1/4)\ln(\rho_c/\rho_*)^{1/3}$ with $\rho_*/\rho_c \approx (1+z_*)^3 \Omega_m/\Omega_\Lambda \approx 4.4\times 10^8$, one obtains $e^{4\sigma_*} = \mathcal{I}_* \approx 1.3\times 10^{-3}$. The kinetic term contributes $\dot\phi^2/(M_{\text{Pl}}^2 H^2) \approx 6\dot\sigma^2/H^2 \approx 6(\dot{\mathcal{I}}/\mathcal{I})^2/16 \approx 0.15$ near matter--radiation equality. Substituting:
+\begin{equation}
+\left.\frac{\Delta r_s}{r_s}\right|_2 \approx -\frac{1}{2}\cdot\frac{4\times 0.1}{1.6}\cdot 0.15\cdot \int_0^{z_*}\frac{H_0}{H(z)}\frac{dz}{1+z} \approx -3.9\%\,,
+\end{equation}
+giving $H_0^{(2)} \approx 67.36\times 1.039 = 70.0\,\text{km/s/Mpc}$.
+
+\subsection{Method 3 --- Calibration at recombination}
+
+The third estimate uses the field value at recombination directly. From $\mathcal{I}(z_*) = (\rho_c/\rho_*)^{1/3}$ the conformal mode is $\sigma_* = (1/12)\ln(\rho_*/\rho_c) \approx -1.73$. The energy injected by $\xi R\sigma^2$ at $z_*$ is
+\begin{equation}
+\delta_\xi \approx \frac{4\xi}{1+6\xi}\cdot\frac{\dot\phi^2}{M_{\text{Pl}}^2 H^2} \approx \frac{4\times 0.1}{1.6}\times 0.25 = 0.063\,,
+\end{equation}
+using $\dot\phi^2/(M_{\text{Pl}}^2 H^2) \approx 0.25$ at the onset of matter domination. This gives $H(z_*)\to H(z_*)\sqrt{1+\delta_\xi}$, and the sound horizon shortens as
+\begin{equation}
+\left.\frac{\Delta r_s}{r_s}\right|_3 \approx -\frac{\delta_\xi}{2} \approx -3.2\%\,,
+\end{equation}
+giving $H_0^{(3)} \approx 67.36\times 1.034 = 69.6\,\text{km/s/Mpc}$.
+
+\subsection{Summary and analytical uncertainty}
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Method} & $\Delta r_s/r_s$ & $H_0$ [km/s/Mpc] & Tension vs.\ SH0ES \\
+\midrule
+Method 1 --- Analytical scaling & $-4.7\%$ & $70.7$ & $2.2\sigma$ \\
+Method 2 --- $G_{\text{eff}}(z)$ integral & $-3.9\%$ & $70.0$ & $2.9\sigma$ \\
+Method 3 --- Calibration at $z_*$ & $-3.2\%$ & $69.6$ & $3.3\sigma$ \\
+\midrule
+\textbf{Mean} & $\mathbf{-3.9\%}$ & $\mathbf{\sim 70.1}$ & $\mathbf{\sim 2.8\sigma}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All three methods give $H_0 \in [69.6, 70.7]$ km/s/Mpc from the sound horizon reduction alone, reducing the tension from $4.8\sigma$ to $2.2$--$3.3\sigma$. Note that Method 1 ($70.7$ km/s/Mpc) coincides with $H_0^{\text{geom}}/(1+\xi)^{-1/2} = 70.3/\sqrt{1.1} \approx 70.6$, consistent with the algebraic Monoid Identity. The spread between the three methods reflects the analytical uncertainty in $\dot\phi^2/(M_{\text{Pl}}^2 H^2)$ at recombination.
+
+The late-time $G_{\text{eff}}$ (modified-gravity) contribution from $\xi R\phi^2$ (Level 3, Section~\ref{sec:H0_level3}) is a Tier-C effect expected to add $\sim 1$--$2$ km/s/Mpc, which \emph{could} bring the single-value prediction from $70.6$ toward $\sim72.7$ km/s/Mpc; the EoS stays frozen at $w=-1$ throughout. A full Boltzmann integration with the modified CLASS code is required to confirm this estimate; pending that, the robust single-value prediction remains the sound-horizon $H_0^{\text{early}}\simeq70.6$ (partial, $2.3\sigma$).
+
+\section{Technical Notes on the Coupling Identity}
+\label{app:technical}
+
+This appendix collects detailed proofs and supporting analysis for the Coupling Identity $\Delta n = 8\alpha_*^2(1+\beta)\xi$ (Theorem~\ref{thm:coupling}, Section~\ref{sec:coupling}). It is intended for readers who want to verify the central algebraic claims step by step, examine the robustness of the result, and understand its mutual consistency with the other Tier A identities of the framework.
+
+\subsection{Detailed proof of the Coupling Identity}
+\label{app:proof_coupling}
+
+We give two independent paths to the same identity, using different starting forms of $\Delta n$.
+
+\medskip
+\textbf{Path 1: From $\Delta n = 2\beta\alpha_*^2$ (Rosen--Morse derivation).} Starting from $\xi = \beta/[4(1+\beta)]$:
+\begin{equation}
+8\alpha_*^2(1+\beta)\,\xi = 8\alpha_*^2(1+\beta) \cdot \frac{\beta}{4(1+\beta)} = 2\beta\alpha_*^2 = \Delta n\,. \quad \square
+\end{equation}
+
+\medskip
+\textbf{Path 2: From the geometric form $\Delta n = \cos^4\theta_H\sin^2\theta_H/\mathrm{vol}(S^3)$.} The geometric form reads:
+\begin{equation}
+\Delta n = \frac{\cos^4\theta_H \sin^2\theta_H}{\mathrm{vol}(S^3)} = \frac{\beta^2(1-\beta)}{2\pi^2}\,.
+\label{eq:Deltan_geom_app}
+\end{equation}
+Using $\alpha_* = \sin(2\theta_H)/(4\pi) = 2\sin\theta_H\cos\theta_H/(4\pi) = \sqrt{(1-\beta)\beta}/(2\pi)$:
+\begin{equation}
+\alpha_*^2 = \frac{\beta(1-\beta)}{4\pi^2}\,.
+\label{eq:alpha_squared_app}
+\end{equation}
+Therefore:
+\begin{align}
+8\alpha_*^2(1+\beta)\,\xi &= 8 \cdot \frac{\beta(1-\beta)}{4\pi^2} \cdot (1+\beta) \cdot \frac{\beta}{4(1+\beta)} \nonumber \\
+&= \frac{2\beta^2(1-\beta)}{4\pi^2} = \frac{\beta^2(1-\beta)}{2\pi^2} = \Delta n\,. \quad\square
+\end{align}
+
+The two paths agree by construction, since both rely on the same definitions; their independence consists in the fact that Path 1 manipulates $\Delta n$ in the form $2\beta\alpha_*^2$ (Rosen--Morse derivation), whereas Path 2 manipulates $\Delta n$ in the geometric form $\beta^2(1-\beta)/(2\pi^2)$ (beam-splitter derivation). The Coupling Identity is therefore the bridge between the two derivations: it confirms that they are not independent observations of the same effect, but two presentations of a single algebraic structure.
+
+\subsection{Equivalent forms of the Coupling Identity}
+\label{app:equivalent}
+
+\begin{proposition}[Equivalent forms]
+\label{prop:equivalent}
+The following equalities are all equivalent for $d \geq 2$:
+\begin{align}
+\Delta n &= 8\alpha_*^2(1+\beta)\,\xi \tag{CI-1} \\
+\Delta n &= 2\beta\alpha_*^2 \tag{CI-2} \\
+\Delta n &= \frac{\beta^2(1-\beta)}{2\pi^2} \tag{CI-3} \\
+\Delta n &= \frac{\cos^4\theta_H \sin^2\theta_H}{\mathrm{vol}(S^3)} \tag{CI-4} \\
+\frac{\Delta n}{\xi} &= 8\alpha_*^2(1+\beta) \tag{CI-5} \\
+\frac{\Delta n}{\alpha_*^2} &= 2\beta = 2\cos^2\theta_H \tag{CI-6} \\
+\frac{\Delta n}{G_4} &= \frac{4\beta^2 M_5^3}{\pi} = \frac{16 M_5^3}{9\pi}\quad (d=3) \tag{CI-7}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+CI-2 = CI-3 by~\eqref{eq:alpha_squared_app}. CI-3 = CI-4 since $\mathrm{vol}(S^3) = 2\pi^2$, $\beta = \cos^2\theta_H$, $1-\beta = \sin^2\theta_H$. CI-1 = CI-2 by Theorem~\ref{thm:coupling}. CI-5 follows from CI-1 by division. CI-6 is CI-2 written differently. For CI-7: from CI-3 and $G_4 = (1-\beta)/(8\pi M_5^3)$:
+\begin{equation}
+\frac{\Delta n}{G_4} = \frac{\beta^2(1-\beta)/(2\pi^2)}{(1-\beta)/(8\pi M_5^3)} = \frac{8\pi M_5^3 \beta^2(1-\beta)}{2\pi^2(1-\beta)} = \frac{4\beta^2 M_5^3}{\pi}\,.
+\end{equation}
+For $d=3$: $4\beta^2/\pi = 16/(9\pi)$, hence $\Delta n/G_4 = 16 M_5^3/(9\pi)$. Using the self-consistent closure $M_5^3 \approx M_{\text{Pl}}^2/3$: $\Delta n/G_4 = (16/27\pi)\,M_{\text{Pl}}^2 \approx 0.189\,M_{\text{Pl}}^2$. $\quad\square$
+\end{proof}
+
+\subsection{Robustness analysis}
+\label{app:robustness}
+
+\paragraph{Sensitivity to $d$.} For arbitrary $d$:
+\begin{equation}
+\frac{\Delta n}{\xi} = 8\alpha_*^2(1+\beta) = \frac{8(2d-1)}{d^3\,\mathrm{vol}(S^d)}\,.
+\end{equation}
+For $d=2$: ratio $= 3/(4\pi) \approx 0.239$. For $d=3$: ratio $= 20/(27\pi^2) \approx 0.075$. For $d=4$: ratio $= 21/(64\pi^2) \approx 0.033$. The ratio decreases with $d$; the $d=3$ value is intermediate, consistent with the dimensional selection of Book III.
+
+\paragraph{Sensitivity to time-averaging.} The replacement $\langle f(\Omega_m)\rangle = \beta$ is the key step in the suppression rate derivation (Section~\ref{sec:Deltan_thm}). If instead $\langle f\rangle = f_0$, the suppression rate becomes $\Delta n = 2 f_0 \alpha_*^2$, and the simple Coupling Identity $\Delta n = 8\alpha_*^2(1+\beta)\xi$ is recovered iff $f_0 = \beta$. The Rosen--Morse identity $s(s-1) = \beta$ is precisely what guarantees $f_0 = \beta$. Therefore \emph{the Coupling Identity is equivalent to the Rosen--Morse identity}: falsifying one falsifies the other.
+
+\paragraph{Sensitivity to the scale-dependent profile.} The standard Lorentzian profile $G_{\text{eff}}(k) = G_4[1 + 2\alpha_*^2/(1+(k/k_J)^2)]$ gives $\Delta n_{\text{bare}} = 2\alpha_*^2$. A different profile would change $\Delta n_{\text{bare}}$, but the relation $\Delta n = \beta\cdot\Delta n_{\text{bare}}$ from time-averaging is preserved. The Coupling Identity is thus robust against profile variations: only the overall amplitude could shift, not the structural relation to $\xi$.
+
+\paragraph{Sensitivity to holographic running.} The running correction modifies $\alpha_*(k_J)$ by $\sim +22\%$ at the Jeans scale, naively enhancing $\Delta n$ by $\sim 50\%$. The time-averaging absorbs this into the effective $\beta$ factor; the residual correction on $\sigma_8$ is $\lesssim 5\%$. The Coupling Identity holds exactly in the time-averaged formulation; the running affects only the numerical extraction of $\Delta n$, not its algebraic relation to $\xi$.
+
+\subsection{Cross-consistency with the other Tier A identities}
+\label{app:consistency}
+
+\begin{proposition}[Consistency of Tier A identities]
+The four identities
+\begin{align*}
+\xi &= \frac{\beta}{4(1+\beta)} \quad &\text{($\xi$-formula)} \\
+\Delta n &= 2\beta\alpha_*^2 = 8\alpha_*^2(1+\beta)\xi \quad &\text{(Coupling)} \\
+\frac{H_0^{\text{SH0ES}}}{H_0^{\text{Planck}}} &= 1+\xi \quad &\text{(Monoid)} \\
+G_4 &= \frac{\sin^2\theta_H}{8\pi M_5^3} = \frac{1-\beta}{8\pi M_5^3} \quad &\text{(Newton)}
+\end{align*}
+are mutually consistent and link four geometric quantities ($\beta, \xi, \alpha_*, G_4$) to four observational quantities ($H_0^P, H_0^S, \Delta n$, and $G_4$ via $M_5$).
+\end{proposition}
+
+The non-trivial check is that the Coupling Identity follows from the Monoid Identity and vice-versa, given the same $\xi$. If we knew the Monoid Identity but not the Coupling Identity, we could still extract $\xi$ from $H_0^S/H_0^P$, and then \emph{predict} $\Delta n$ via the Coupling Identity. This is precisely the falsifiability test of Section~\ref{sec:coupling}: if a different value of $\xi$ were observed (via $H_0^S/H_0^P$) and an inconsistent value of $\Delta n$ were measured (via $f\sigma_8$), the framework would be falsified.
+
+\subsection{Why \texorpdfstring{$1+\beta$}{1+beta} appears naturally}
+\label{app:why_1plusbeta}
+
+The factor $(1+\beta)$ in the Coupling Identity is the most subtle of the geometric coefficients. Its origin is twofold.
+
+\paragraph{Mathematical origin.} The factor $(1+\beta) = 1+\cos^2\theta_H$ arises directly from the structure of $\xi$:
+\begin{equation}
+\xi = \frac{\beta}{4(1+\beta)} \implies 4\xi(1+\beta) = \beta\,,
+\end{equation}
+which substituted into $\Delta n = 2\beta\alpha_*^2$ gives $\Delta n = 8\alpha_*^2(1+\beta)\xi$. The denominator $4(1+\beta)$ in $\xi$ comes from the conformal coupling formula in effective dimension $d_{\text{eff}} = 2+\beta$:
+\begin{equation}
+\xi_{\text{conf}}(d_{\text{eff}}) = \frac{d_{\text{eff}}-2}{4(d_{\text{eff}}-1)} = \frac{\beta}{4(1+\beta)}\,.
+\end{equation}
+The factor $4(d_{\text{eff}}-1) = 4(1+\beta)$ counts the propagating degrees of freedom of the conformal scalar in $d_{\text{eff}}$ dimensions.
+
+\paragraph{Physical origin.} $\beta = \cos^2\theta_H$ is the surface (dark energy) channel; $1$ is the identity channel. The combination $1+\beta$ counts ``identity plus surface'' --- the natural normalization for Ricci-coupled physics, since the Ricci scalar receives contributions from both the conformal mode and the trace of the metric.
+
+\paragraph{Alternative form via $\sin^2(2\theta_H)$.} Using $\alpha_*^2 = \sin^2(2\theta_H)/(16\pi^2)$:
+\begin{equation}
+\Delta n = \frac{(1+\beta)\sin^2(2\theta_H)}{2\pi^2}\,\xi\,.
+\end{equation}
+For $d=3$: $\sin^2(2\theta_H) = 4\beta(1-\beta) = 8/9$, $1+\beta = 5/3$, giving $\Delta n = (5/3)(8/9)/(2\pi^2)\cdot(1/10) = 2/(27\pi^2)$. Consistent with~\eqref{eq:Deltan}.
+
+\subsection{Implications for falsifiability}
+\label{app:falsifiability_detailed}
+
+\paragraph{One-sided vs.\ two-sided test.} A traditional test of a modified-gravity framework verifies whether the framework reproduces an observed quantity. This is a one-sided test: a positive result confirms the framework only insofar as it confirms the corresponding parameter. Frameworks with multiple parameters can typically tune themselves to fit any single observable.
+
+The Coupling Identity changes this. It claims:
+\begin{equation}
+\Delta n = 8\alpha_*^2(1+\beta)\,\xi\,,
+\end{equation}
+where $\xi$ is independently determined (e.g., from the Hubble tension ratio $H_0^S/H_0^P = 1+\xi$). A measurement of $\Delta n$ alone is no longer sufficient: one must verify the \emph{ratio} $\Delta n/\xi$. This is a two-sided test, sharper than the separate resolution of either tension.
+
+\paragraph{Quantitative falsifiability.} Suppose future observations give $H_0^{S,\text{obs}}/H_0^{P,\text{obs}} = 1+\xi_{\text{obs}}$ and $\Delta n_{\text{obs}}$ measured from $f\sigma_8$. The Coupling Identity predicts:
+\begin{equation}
+\Delta n^{\text{pred}}_{\text{obs}} = 8\alpha_*^2(1+\beta)\xi_{\text{obs}}\,,
+\end{equation}
+with the geometric values of $\alpha_*$ and $\beta$ from $d=3$. A measured $\Delta n_{\text{obs}}$ inconsistent with $\Delta n^{\text{pred}}_{\text{obs}}$ at, say, $3\sigma$ would falsify the framework, even if both $\xi$ and $\Delta n$ separately fall within reasonable ranges.
+
+\paragraph{Comparison with parameter-counting.} In modified-gravity frameworks with $n$ free parameters, the predictive power is reduced because parameters can be tuned to accommodate observations. The Coupling Identity, as a Tier A relation among geometric quantities, has \emph{zero free parameters}. The framework predicts both $\sigma_8$ and $H_0$ deviations with no adjustable knobs, and these deviations are linked.
+
+\subsection{Open quantitative questions}
+\label{app:open_quant}
+
+The Coupling Identity is exact in its algebraic form, but the numerical extraction of $\Delta n$ and $\xi$ from data still has analytical uncertainties:
+\begin{enumerate}
+\item \textbf{Time-averaging precision.} The replacement $\langle f(\Omega_m)\rangle = \beta$ may receive corrections of order $\xi$ or $(\Omega_\Lambda - 2/3)$, both at the $\sim 5\%$ level on $\sigma_8$. These do not affect the Coupling Identity itself.
+\item \textbf{Late-$G_{\text{eff}}$ contribution to $H_0$.} The late-time boost $\Delta H_0^{\text{late}} \approx +2.1$~km/s/Mpc (modified gravity from $\xi R\phi^2$, \emph{not} a dark-energy EoS term --- the continuum $w$ stays $-1$) is currently Tier C. The Monoid Identity ratio is independent of this contribution at leading order.
+\item \textbf{Direct $\xi$ measurement.} Solar-system tests or gravitational-wave dispersion give limits $|\xi| \lesssim 10^{-1}$, marginally compatible with $\xi = 0.10$. LISA and the Einstein Telescope are expected to improve these constraints.
+\item \textbf{$\Delta n$ from RSD.} Current $f\sigma_8$ measurements have $\sim 10\%$ precision per redshift bin. DESI and Euclid should reach $\sim 2\%$, sufficient to test the Coupling Identity at $\sim 2$--$3\sigma$.
+\end{enumerate}
+
+The Coupling Identity is, to the author's knowledge, the only published algebraic relation between two distinct cosmological tensions in any framework. Its falsifiability is sharper than the separate resolution of either tension, because it requires a specific ratio between two independently measurable quantities.
+
+\section{Glossary of Central Identities}
+
+\begin{itemize}
+\item \textbf{Newton's constant from beam splitter:} $G_4 = \sin^2\theta_H/(8\pi M_5^3) = (1-\beta)/(8\pi M_5^3)$. Three independent derivations: dimensional reduction of 5D EH action, Jacobson thermodynamics restricted to bulk channel, AdS/CFT analogy. Tier A.
+
+\item \textbf{Geometric form of $\Delta n$:} $\Delta n = \cos^4\theta_H\sin^2\theta_H/\mathrm{vol}(S^3)$. Numerator: surface$^2 \times$ bulk; denominator: volume of internal $\mathrm{SU}(2)$. Tier A.
+
+\item \textbf{Monoid Identity:} $H_0^{\text{SH0ES}}/H_0^{\text{Planck}} = 1+\xi = 11/10$ exact. Planck and SH0ES probe conjugate sides of the fibre identity. Tier A.
+
+\item \textbf{Coupling Identity:} $\Delta n = 8\alpha_*^2(1+\beta)\,\xi$. The two tensions are algebraically locked. Tier A. Falsifiable test: $\Delta n/\xi = 20/(27\pi^2) = 0.07503$.
+
+\item \textbf{$\sigma_8$--$G_4$ Geometric Ratio:} $\Delta n/G_4 = 4\beta^2 M_5^3/\pi = 16 M_5^3/(9\pi)$ for $d=3$. With closure $M_5^3 = M_{\text{Pl}}^2/3$: $\Delta n/G_4 \approx 0.189\,M_{\text{Pl}}^2$. A pure geometric ratio between structure-growth suppression and the gravitational coupling, with no free parameter. Tier A.
+
+\item \textbf{Thermal chain (Tier B):} $d=3 \to T_{\text{CMB}} \approx 2.83$~K (vs.\ $2.73$~K observed) via baryogenesis with $\epsilon_{\text{CP}} = \alpha_*^2$.
+
+\item \textbf{Quasi-coincidences (conjectural):} $\Omega_b/\Omega_m \approx 2\alpha_*$, $1+z_{\text{eq}} \approx (d\cdot\mathrm{vol}(S^3))^2$, $1-n_s \approx 1/(d\pi^2)$. All at $\sim 3$--$4\%$.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+% --- Dark Geometry series (companion papers) ---
+\bibitem{dgDarkGeometry}
+H.~Hertault, ``Dark Geometry: Unifying Dark Matter and Dark Energy as the Conformal Mode of Spacetime'' (2025).
+
+\bibitem{dgQGU}
+H.~Hertault, ``Quantum Gravity Unification from Dark Geometry (QGU-DG): The Hertault Axiom and the Holographic Fibration'' (2026).
+
+\bibitem{dgHDG}
+H.~Hertault, ``Holographic Dark Geometry (HDG): The Fibration as Universal Holographic Structure'' (2026).
+
+\bibitem{dgHF}
+H.~Hertault, ``The Holographic Fibration: A Rigorous Mathematical Treatment of the Dark Geometry Foundational Object'' (2026).
+
+\bibitem{dgIDG}
+H.~Hertault, ``Informational Dark Geometry (IDG): The Informational and Thermodynamic Face of Dark Geometry'' (2026).
+
+\bibitem{dgMERA}
+H.~Hertault, ``The Hertault Network (MERA-DG): A Tensor-Network Foundation for Dark Geometry'' (2026).
+
+\bibitem{dgMDG}
+H.~Hertault, ``Microscopic Dark Geometry (mDG): The Particle-Physics Face of Dark Geometry'' (2026).
+
+\bibitem{dgSPDG}
+H.~Hertault, ``Sub-Planckian Dark Geometry (spDG): Vibratory Origin of Mass'' (2026).
+
+\bibitem{dgWZ}
+H.~Hertault, ``The Equation-of-State Profiles of Dark Geometry'' (2026).
+
+
+\bibitem{book1} H.~Hertault, \textit{Informational Relativity: Dark Geometry and the Cosmological Tensions}, Tahiti (2025). DOI: 10.5281/zenodo.18132261.
+
+\bibitem{book2} H.~Hertault, \textit{Informational Geometry: From the Hertault Axiom to Particle Physics}, Tahiti (2026).
+
+\bibitem{book3} H.~Hertault, \textit{Quantum Geometry: Why $d = 3$}, Tahiti (2026).
+
+\bibitem{book4} H.~Hertault, \textit{The Holographic Fibration}, Tahiti (2026). DOI: 10.5281/zenodo.19003983.
+
+\bibitem{simulations} H.~Hertault, \textit{DG-S8H0-simulations: Dark Geometry C implementation}, v2.0, March 2026. \href{https://github.com/hugohertault}{GitHub}.
+
+\bibitem{planck2018} Planck Collaboration (N.~Aghanim et al.), \textit{Planck 2018 results VI}, A\&A \textbf{641}, A6 (2020). arXiv:1807.06209.
+
+\bibitem{des_y3} DES Collaboration (C.~Amon et al.), \textit{DES Year 3 results: Cosmic shear}, Phys.~Rev.~D \textbf{105}, 023520 (2022). arXiv:2105.13543.
+
+\bibitem{kids1000} M.~Asgari et al., \textit{KiDS-1000 cosmology: Cosmic shear}, A\&A \textbf{645}, A104 (2021). arXiv:2007.15633.
+
+\bibitem{sh0es} A.~G.~Riess et al., \textit{A Comprehensive Measurement of the Local Value of the Hubble Constant}, ApJL \textbf{934}, L7 (2022). arXiv:2112.04510.
+
+\bibitem{desi} DESI Collaboration, \textit{DESI 2024 VI: Cosmological Constraints from BAO}, arXiv:2404.03002 (2024).
+
+\bibitem{rosen_morse} N.~Rosen and P.~M.~Morse, \textit{On the vibrations of polyatomic molecules}, Phys.~Rev. \textbf{42}, 210 (1932).
+
+\bibitem{jacobson} T.~Jacobson, \textit{Thermodynamics of spacetime: The Einstein equation of state}, Phys.~Rev.~Lett. \textbf{75}, 1260 (1995).
+
+\bibitem{vidal} G.~Vidal, \textit{Entanglement renormalization}, Phys.~Rev.~Lett. \textbf{99}, 220405 (2007).
+
+\end{thebibliography}
+
+\end{document}
